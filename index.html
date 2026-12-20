@@ -4,101 +4,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elektrotechnik Rechner</title>
+<title>Elektrotechnik-Rechner</title>
 <style>
+* { box-sizing: border-box; }
 body {
+  margin: 0;
+  padding: 24px;
   font-family: Arial, sans-serif;
   background: #101827;
-  color: white;
-  padding: 20px;
-  max-width: 600px;
+  color: #f8fafc;
+}
+main {
+  max-width: 520px;
   margin: auto;
 }
 h1 { color: #55c8ff; }
 .box {
   background: #1e293b;
-  padding: 18px;
-  border-radius: 12px;
-  margin: 15px 0;
+  padding: 20px;
+  border-radius: 16px;
+  margin: 18px 0;
 }
-input, select, button {
+label {
+  display: block;
+  margin-top: 14px;
+  color: #cbd5e1;
+}
+input {
   width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border-radius: 8px;
-  border: none;
-  box-sizing: border-box;
-  font-size: 16px;
+  padding: 14px;
+  margin-top: 7px;
+  border: 1px solid #475569;
+  border-radius: 9px;
+  background: #0f172a;
+  color: white;
+  font-size: 17px;
 }
 button {
-  background: #1687e8;
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #0284c7;
   color: white;
+  font-size: 17px;
   font-weight: bold;
 }
 #result {
-  font-size: 22px;
-  color: #65e6a5;
-  margin-top: 15px;
+  margin-top: 20px;
+  padding: 16px;
+  background: #123b35;
+  border-radius: 10px;
+  font-size: 18px;
 }
+small { color: #94a3b8; }
 </style>
 </head>
 <body>
+<main>
+<h1>⚡ Elektrotechnik-Rechner</h1>
+<p>Dein Rechner für die Elektrotechnik-Ausbildung.</p>
 
-<h1>⚡ Elektrotechnik Rechner</h1>
-<p>Ohmsches Gesetz</p>
+<section class="box">
+<h2>Ohmsches Gesetz</h2>
+<p>Gib zwei Werte ein. Der dritte Wert wird berechnet.</p>
 
-<div class="box">
-  <label>Was möchtest du berechnen?</label>
-  <select id="mode">
-    <option value="U">Spannung (U)</option>
-    <option value="I">Stromstärke (I)</option>
-    <option value="R">Widerstand (R)</option>
-    <option value="P">Leistung (P)</option>
-  </select>
+<label>Spannung U (Volt)</label>
+<input id="u" type="number" step="any" placeholder="z. B. 230">
 
-  <input id="a" type="number" step="any" placeholder="Erster Wert">
-  <input id="b" type="number" step="any" placeholder="Zweiter Wert">
+<label>Stromstärke I (Ampere)</label>
+<input id="i" type="number" step="any" placeholder="z. B. 2">
 
-  <button onclick="calculate()">Berechnen</button>
-  <div id="result">Ergebnis erscheint hier</div>
-</div>
+<label>Widerstand R (Ohm)</label>
+<input id="r" type="number" step="any" placeholder="z. B. 115">
+
+<button onclick="calculate()">Berechnen</button>
+<button onclick="clearFields()" style="background:#475569">Zurücksetzen</button>
+
+<div id="result">Ergebnis erscheint hier.</div>
+</section>
+
+<small>Formeln: U = R · I | I = U / R | R = U / I</small>
+</main>
 
 <script>
 function calculate() {
-  const mode = document.getElementById("mode").value;
-  const a = Number(document.getElementById("a").value);
-  const b = Number(document.getElementById("b").value);
-  let result;
+  const u = document.getElementById("u");
+  const i = document.getElementById("i");
+  const r = document.getElementById("r");
+  const result = document.getElementById("result");
 
-  if (document.getElementById("a").value === "" ||
-      document.getElementById("b").value === "") {
-    document.getElementById("result").textContent =
-      "Bitte beide Werte eingeben.";
+  let U = u.value === "" ? null : Number(u.value);
+  let I = i.value === "" ? null : Number(i.value);
+  let R = r.value === "" ? null : Number(r.value);
+
+  const count = [U, I, R].filter(v => v !== null).length;
+
+  if (count !== 2) {
+    result.textContent = "Bitte genau zwei Werte eingeben.";
     return;
   }
 
-  if (mode === "U") result = a * b;
-  if (mode === "I") result = a / b;
-  if (mode === "R") result = a / b;
-  if (mode === "P") result = a * b;
-
-  if (!Number.isFinite(result)) {
-    document.getElementById("result").textContent =
-      "Ungültige Berechnung.";
+  if ([U, I, R].some(v => v !== null && v < 0)) {
+    result.textContent = "Bitte keine negativen Werte eingeben.";
     return;
   }
 
-  const units = {
-    U: "V",
-    I: "A",
-    R: "Ω",
-    P: "W"
-  };
+  if (U !== null && I !== null) {
+    if (I === 0) {
+      result.textContent = "Stromstärke darf nicht 0 A sein.";
+      return;
+    }
+    R = U / I;
+    r.value = Number(R.toPrecision(4));
+    result.textContent = "Widerstand R = " + R.toPrecision(4) + " Ω";
+  } else if (U !== null && R !== null) {
+    if (R === 0) {
+      result.textContent = "Widerstand darf nicht 0 Ω sein.";
+      return;
+    }
+    I = U / R;
+    i.value = Number(I.toPrecision(4));
+    result.textContent = "Stromstärke I = " + I.toPrecision(4) + " A";
+  } else {
+    I = R === 0 ? null : U;
+    if (R === 0) {
+      result.textContent = "Widerstand darf nicht 0 Ω sein.";
+      return;
+    }
+    U = I * R;
+    u.value = Number(U.toPrecision(4));
+    result.textContent = "Spannung U = " + U.toPrecision(4) + " V";
+  }
+}
 
-  document.getElementById("result").textContent =
-    "Ergebnis: " + result.toFixed(3) + " " + units[mode];
+function clearFields() {
+  document.getElementById("u").value = "";
+  document.getElementById("i").value = "";
+  document.getElementById("r").value = "";
+  document.getElementById("result").textContent = "Ergebnis erscheint hier.";
 }
 </script>
-
 </body>
 </html>
