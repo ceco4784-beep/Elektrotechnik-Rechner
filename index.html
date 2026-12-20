@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektrotechnik Rechner</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 20px;
+  max-width: 600px;
+  margin: auto;
+}
+h1 { color: #55c8ff; }
+.box {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+button {
+  background: #1687e8;
+  color: white;
+  font-weight: bold;
+}
+#result {
+  font-size: 22px;
+  color: #65e6a5;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<h1>⚡ Elektrotechnik Rechner</h1>
+<p>Ohmsches Gesetz</p>
+
+<div class="box">
+  <label>Was möchtest du berechnen?</label>
+  <select id="mode">
+    <option value="U">Spannung (U)</option>
+    <option value="I">Stromstärke (I)</option>
+    <option value="R">Widerstand (R)</option>
+    <option value="P">Leistung (P)</option>
+  </select>
+
+  <input id="a" type="number" step="any" placeholder="Erster Wert">
+  <input id="b" type="number" step="any" placeholder="Zweiter Wert">
+
+  <button onclick="calculate()">Berechnen</button>
+  <div id="result">Ergebnis erscheint hier</div>
+</div>
+
+<script>
+function calculate() {
+  const mode = document.getElementById("mode").value;
+  const a = Number(document.getElementById("a").value);
+  const b = Number(document.getElementById("b").value);
+  let result;
+
+  if (document.getElementById("a").value === "" ||
+      document.getElementById("b").value === "") {
+    document.getElementById("result").textContent =
+      "Bitte beide Werte eingeben.";
+    return;
+  }
+
+  if (mode === "U") result = a * b;
+  if (mode === "I") result = a / b;
+  if (mode === "R") result = a / b;
+  if (mode === "P") result = a * b;
+
+  if (!Number.isFinite(result)) {
+    document.getElementById("result").textContent =
+      "Ungültige Berechnung.";
+    return;
+  }
+
+  const units = {
+    U: "V",
+    I: "A",
+    R: "Ω",
+    P: "W"
+  };
+
+  document.getElementById("result").textContent =
+    "Ergebnis: " + result.toFixed(3) + " " + units[mode];
+}
+</script>
+
+</body>
+</html>
