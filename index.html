@@ -4,146 +4,305 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elektrotechnik-Rechner</title>
+<meta name="theme-color" content="#101827">
+<title>Elektrotechnik Rechner</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 24px;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: #f8fafc;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:#101827;color:#f8fafc;
 }
-main {
-  max-width: 520px;
-  margin: auto;
+main{max-width:650px;margin:auto}
+h1{color:#55c8ff;font-size:28px}
+h2{color:#7dd3fc;font-size:21px}
+.subtitle{color:#cbd5e1}
+.box{
+ background:#1e293b;padding:20px;
+ border-radius:16px;margin:20px 0;
+ border:1px solid #334155;
 }
-h1 { color: #55c8ff; }
-.box {
-  background: #1e293b;
-  padding: 20px;
-  border-radius: 16px;
-  margin: 18px 0;
+label{display:block;margin-top:13px;color:#cbd5e1}
+input,select{
+ width:100%;padding:13px;margin-top:7px;
+ border:1px solid #475569;border-radius:9px;
+ background:#0f172a;color:white;font-size:16px;
 }
-label {
-  display: block;
-  margin-top: 14px;
-  color: #cbd5e1;
+button{
+ width:100%;padding:14px;margin-top:14px;
+ border:0;border-radius:9px;
+ background:#0284c7;color:white;
+ font-size:16px;font-weight:bold;
 }
-input {
-  width: 100%;
-  padding: 14px;
-  margin-top: 7px;
-  border: 1px solid #475569;
-  border-radius: 9px;
-  background: #0f172a;
-  color: white;
-  font-size: 17px;
+.reset{background:#475569}
+.result{
+ margin-top:17px;padding:15px;
+ background:#123b35;border-radius:10px;
+ color:#86efac;font-size:18px;
+ overflow-wrap:anywhere;
 }
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 20px;
-  border: 0;
-  border-radius: 9px;
-  background: #0284c7;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-}
-#result {
-  margin-top: 20px;
-  padding: 16px;
-  background: #123b35;
-  border-radius: 10px;
-  font-size: 18px;
-}
-small { color: #94a3b8; }
+.formula{color:#94a3b8;font-size:13px;margin-top:12px}
+footer{color:#94a3b8;text-align:center;padding:20px}
 </style>
 </head>
+
 <body>
 <main>
-<h1>⚡ Elektrotechnik-Rechner</h1>
-<p>Dein Rechner für die Elektrotechnik-Ausbildung.</p>
 
+<h1>⚡ Elektrotechnik-Rechner</h1>
+<p class="subtitle">Dein digitaler Rechner für die Elektrotechnik-Ausbildung.</p>
+
+<!-- 1 OHM -->
 <section class="box">
-<h2>Ohmsches Gesetz</h2>
+<h2>1. Ohmsches Gesetz</h2>
 <p>Gib zwei Werte ein. Der dritte Wert wird berechnet.</p>
 
-<label>Spannung U (Volt)</label>
-<input id="u" type="number" step="any" placeholder="z. B. 230">
+<label>Spannung U (V)</label>
+<input id="ohmU" type="number" step="any" placeholder="z. B. 230">
 
-<label>Stromstärke I (Ampere)</label>
-<input id="i" type="number" step="any" placeholder="z. B. 2">
+<label>Stromstärke I (A)</label>
+<input id="ohmI" type="number" step="any" placeholder="z. B. 2">
 
-<label>Widerstand R (Ohm)</label>
-<input id="r" type="number" step="any" placeholder="z. B. 115">
+<label>Widerstand R (Ω)</label>
+<input id="ohmR" type="number" step="any" placeholder="z. B. 115">
 
-<button onclick="calculate()">Berechnen</button>
-<button onclick="clearFields()" style="background:#475569">Zurücksetzen</button>
-
-<div id="result">Ergebnis erscheint hier.</div>
+<button onclick="ohmCalc()">Berechnen</button>
+<button class="reset" onclick="clearGroup(['ohmU','ohmI','ohmR'],'ohmResult')">Zurücksetzen</button>
+<div class="result" id="ohmResult">Ergebnis erscheint hier.</div>
+<div class="formula">U = R · I | I = U / R | R = U / I</div>
 </section>
 
-<small>Formeln: U = R · I | I = U / R | R = U / I</small>
+<!-- 2 POWER -->
+<section class="box">
+<h2>2. Elektrische Leistung</h2>
+
+<label>Spannung U (V)</label>
+<input id="powU" type="number" step="any" placeholder="z. B. 230">
+
+<label>Stromstärke I (A)</label>
+<input id="powI" type="number" step="any" placeholder="z. B. 2">
+
+<label>Leistung P (W)</label>
+<input id="powP" type="number" step="any" placeholder="z. B. 460">
+
+<button onclick="powerCalc()">Berechnen</button>
+<button class="reset" onclick="clearGroup(['powU','powI','powP'],'powResult')">Zurücksetzen</button>
+<div class="result" id="powResult">Ergebnis erscheint hier.</div>
+<div class="formula">P = U · I | P = I² · R | P = U² / R</div>
+</section>
+
+<!-- 3 ELECTRICAL WORK -->
+<section class="box">
+<h2>3. Elektrische Arbeit</h2>
+
+<label>Leistung P (W)</label>
+<input id="workP" type="number" step="any" placeholder="z. B. 1000">
+
+<label>Zeit t (Stunden)</label>
+<input id="workT" type="number" step="any" placeholder="z. B. 2">
+
+<button onclick="workCalc()">Berechnen</button>
+<button class="reset" onclick="clearGroup(['workP','workT'],'workResult')">Zurücksetzen</button>
+<div class="result" id="workResult">Ergebnis erscheint hier.</div>
+<div class="formula">W = P · t | Ergebnis in Wh und kWh</div>
+</section>
+
+<!-- 4 SERIES -->
+<section class="box">
+<h2>4. Reihenschaltung</h2>
+<p>Gesamtwiderstand berechnen.</p>
+
+<label>Widerstand R1 (Ω)</label>
+<input id="series1" type="number" step="any" placeholder="R1">
+
+<label>Widerstand R2 (Ω)</label>
+<input id="series2" type="number" step="any" placeholder="R2">
+
+<label>Widerstand R3 (Ω), optional</label>
+<input id="series3" type="number" step="any" placeholder="R3">
+
+<button onclick="seriesCalc()">Berechnen</button>
+<button class="reset" onclick="clearGroup(['series1','series2','series3'],'seriesResult')">Zurücksetzen</button>
+<div class="result" id="seriesResult">Ergebnis erscheint hier.</div>
+<div class="formula">Rges = R1 + R2 + R3</div>
+</section>
+
+<!-- 5 PARALLEL -->
+<section class="box">
+<h2>5. Parallelschaltung</h2>
+
+<label>Widerstand R1 (Ω)</label>
+<input id="parallel1" type="number" step="any" placeholder="R1">
+
+<label>Widerstand R2 (Ω)</label>
+<input id="parallel2" type="number" step="any" placeholder="R2">
+
+<label>Widerstand R3 (Ω), optional</label>
+<input id="parallel3" type="number" step="any" placeholder="R3">
+
+<button onclick="parallelCalc()">Berechnen</button>
+<button class="reset" onclick="clearGroup(['parallel1','parallel2','parallel3'],'parallelResult')">Zurücksetzen</button>
+<div class="result" id="parallelResult">Ergebnis erscheint hier.</div>
+<div class="formula">1 / Rges = 1/R1 + 1/R2 + 1/R3</div>
+</section>
+
+<!-- 6 UNITS -->
+<section class="box">
+<h2>6. Einheiten umrechnen</h2>
+
+<label>Wert</label>
+<input id="unitValue" type="number" step="any" placeholder="Wert eingeben">
+
+<label>Umrechnung</label>
+<select id="unitMode">
+<option value="mA_A">mA → A</option>
+<option value="A_mA">A → mA</option>
+<option value="kW_W">kW → W</option>
+<option value="W_kW">W → kW</option>
+<option value="Wh_kWh">Wh → kWh</option>
+<option value="kWh_Wh">kWh → Wh</option>
+<option value="cm_m">cm → m</option>
+<option value="mm_m">mm → m</option>
+<option value="kV_V">kV → V</option>
+<option value="V_kV">V → kV</option>
+</select>
+
+<button onclick="unitCalc()">Umrechnen</button>
+<button class="reset" onclick="clearGroup(['unitValue'],'unitResult')">Zurücksetzen</button>
+<div class="result" id="unitResult">Ergebnis erscheint hier.</div>
+</section>
+
+<!-- 7 MECHANICAL -->
+<section class="box">
+<h2>7. Mechanische Arbeit</h2>
+
+<label>Kraft F (N)</label>
+<input id="mechF" type="number" step="any" placeholder="z. B. 100">
+
+<label>Weg s (m)</label>
+<input id="mechS" type="number" step="any" placeholder="z. B. 5">
+
+<button onclick="mechanicalWork()">Arbeit berechnen</button>
+<div class="result" id="mechWorkResult">Ergebnis erscheint hier.</div>
+<div class="formula">W = F · s (Joule)</div>
+
+<label>Arbeit W (J)</label>
+<input id="mechW" type="number" step="any" placeholder="z. B. 500">
+
+<label>Zeit t (s)</label>
+<input id="mechT" type="number" step="any" placeholder="z. B. 10">
+
+<button onclick="mechanicalPower()">Leistung berechnen</button>
+<div class="result" id="mechPowerResult">Ergebnis erscheint hier.</div>
+<div class="formula">P = W / t (Watt)</div>
+</section>
+
+<footer>Elektrotechnik-Rechner | Lernhilfe für die Ausbildung ⚡</footer>
 </main>
 
 <script>
-function calculate() {
-  const u = document.getElementById("u");
-  const i = document.getElementById("i");
-  const r = document.getElementById("r");
-  const result = document.getElementById("result");
-
-  let U = u.value === "" ? null : Number(u.value);
-  let I = i.value === "" ? null : Number(i.value);
-  let R = r.value === "" ? null : Number(r.value);
-
-  const count = [U, I, R].filter(v => v !== null).length;
-
-  if (count !== 2) {
-    result.textContent = "Bitte genau zwei Werte eingeben.";
-    return;
-  }
-
-  if ([U, I, R].some(v => v !== null && v < 0)) {
-    result.textContent = "Bitte keine negativen Werte eingeben.";
-    return;
-  }
-
-  if (U !== null && I !== null) {
-    if (I === 0) {
-      result.textContent = "Stromstärke darf nicht 0 A sein.";
-      return;
-    }
-    R = U / I;
-    r.value = Number(R.toPrecision(4));
-    result.textContent = "Widerstand R = " + R.toPrecision(4) + " Ω";
-  } else if (U !== null && R !== null) {
-    if (R === 0) {
-      result.textContent = "Widerstand darf nicht 0 Ω sein.";
-      return;
-    }
-    I = U / R;
-    i.value = Number(I.toPrecision(4));
-    result.textContent = "Stromstärke I = " + I.toPrecision(4) + " A";
-  } else {
-    I = R === 0 ? null : U;
-    if (R === 0) {
-      result.textContent = "Widerstand darf nicht 0 Ω sein.";
-      return;
-    }
-    U = I * R;
-    u.value = Number(U.toPrecision(4));
-    result.textContent = "Spannung U = " + U.toPrecision(4) + " V";
-  }
+function getValue(id){
+ const value=document.getElementById(id).value;
+ return value===""?null:Number(value);
 }
 
-function clearFields() {
-  document.getElementById("u").value = "";
-  document.getElementById("i").value = "";
-  document.getElementById("r").value = "";
-  document.getElementById("result").textContent = "Ergebnis erscheint hier.";
+function show(id,text){
+ document.getElementById(id).textContent=text;
+}
+
+function fmt(n){
+ return Number(n.toPrecision(4)).toString();
+}
+
+function clearGroup(ids,result){
+ ids.forEach(id=>document.getElementById(id).value="");
+ show(result,"Ergebnis erscheint hier.");
+}
+
+function valid(values){
+ return values.every(v=>v===null||(Number.isFinite(v)&&v>=0));
+}
+
+function ohmCalc(){
+ let U=getValue("ohmU"),I=getValue("ohmI"),R=getValue("ohmR");
+ if([U,I,R].filter(v=>v!==null).length!==2){show("ohmResult","Bitte genau zwei Werte eingeben.");return;}
+ if(!valid([U,I,R])){show("ohmResult","Ungültige Werte.");return;}
+ let x,label,unit;
+ if(U!==null&&I!==null){
+ if(I===0){show("ohmResult","I darf nicht 0 sein.");return;}
+ x=U/I;R=x;label="Widerstand R";unit="Ω";document.getElementById("ohmR").value=fmt(x);
+ }else if(U!==null&&R!==null){
+ if(R===0){show("ohmResult","R darf nicht 0 sein.");return;}
+ x=U/R;I=x;label="Stromstärke I";unit="A";document.getElementById("ohmI").value=fmt(x);
+ }else{
+ x=I*R;U=x;label="Spannung U";unit="V";document.getElementById("ohmU").value=fmt(x);
+ }
+ show("ohmResult",label+" = "+fmt(x)+" "+unit);
+}
+
+function powerCalc(){
+ let U=getValue("powU"),I=getValue("powI"),P=getValue("powP");
+ if([U,I,P].filter(v=>v!==null).length!==2){show("powResult","Bitte genau zwei Werte eingeben.");return;}
+ if(!valid([U,I,P])){show("powResult","Ungültige Werte.");return;}
+ let x,label,unit;
+ if(U!==null&&I!==null){x=U*I;label="Leistung P";unit="W";document.getElementById("powP").value=fmt(x);}
+ else if(U!==null&&P!==null){
+ if(U===0){show("powResult","U darf nicht 0 sein.");return;}
+ x=P/U;label="Stromstärke I";unit="A";document.getElementById("powI").value=fmt(x);
+ }else{
+ if(I===0){show("powResult","I darf nicht 0 sein.");return;}
+ x=P/I;label="Spannung U";unit="V";document.getElementById("powU").value=fmt(x);
+ }
+ show("powResult",label+" = "+fmt(x)+" "+unit);
+}
+
+function workCalc(){
+ const P=getValue("workP"),t=getValue("workT");
+ if(P===null||t===null||!valid([P,t])){show("workResult","Bitte gültige Leistung und Zeit eingeben.");return;}
+ const Wh=P*t,kWh=Wh/1000;
+ show("workResult",fmt(Wh)+" Wh = "+fmt(kWh)+" kWh");
+}
+
+function seriesCalc(){
+ const values=["series1","series2","series3"].map(getValue).filter(v=>v!==null);
+ if(values.length<2||!valid(values)){show("seriesResult","Mindestens zwei gültige Widerstände eingeben.");return;}
+ const total=values.reduce((a,b)=>a+b,0);
+ show("seriesResult","Gesamtwiderstand = "+fmt(total)+" Ω");
+}
+
+function parallelCalc(){
+ const values=["parallel1","parallel2","parallel3"].map(getValue).filter(v=>v!==null);
+ if(values.length<2||!valid(values)||values.some(v=>v===0)){show("parallelResult","Mindestens zwei Widerstände größer als 0 eingeben.");return;}
+ const total=1/values.reduce((sum,v)=>sum+1/v,0);
+ show("parallelResult","Gesamtwiderstand = "+fmt(total)+" Ω");
+}
+
+function unitCalc(){
+ const v=getValue("unitValue");
+ if(v===null||!Number.isFinite(v)){show("unitResult","Bitte einen gültigen Wert eingeben.");return;}
+ const mode=document.getElementById("unitMode").value;
+ const factors={
+ mA_A:[0.001,"A"],A_mA:[1000,"mA"],
+ kW_W:[1000,"W"],W_kW:[0.001,"kW"],
+ Wh_kWh:[0.001,"kWh"],kWh_Wh:[1000,"Wh"],
+ cm_m:[0.01,"m"],mm_m:[0.001,"m"],
+ kV_V:[1000,"V"],V_kV:[0.001,"kV"]
+ };
+ const [factor,unit]=factors[mode];
+ show("unitResult",fmt(v*factor)+" "+unit);
+}
+
+function mechanicalWork(){
+ const F=getValue("mechF"),s=getValue("mechS");
+ if(F===null||s===null||!valid([F,s])){show("mechWorkResult","Bitte gültige Werte eingeben.");return;}
+ show("mechWorkResult","Arbeit W = "+fmt(F*s)+" J");
+}
+
+function mechanicalPower(){
+ const W=getValue("mechW"),t=getValue("mechT");
+ if(W===null||t===null||!valid([W,t])||t===0){show("mechPowerResult","Bitte gültige Werte und t > 0 eingeben.");return;}
+ show("mechPowerResult","Leistung P = "+fmt(W/t)+" W");
 }
 </script>
 </body>
