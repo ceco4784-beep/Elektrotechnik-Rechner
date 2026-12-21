@@ -1,390 +1,357 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>Elektrotechnik-Rechner</title>
+<meta name="theme-color" content="#111827">
+<title>Elektrotechnik Rechner</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark}
-body{margin:0;padding:18px;font-family:Arial,sans-serif;background:#101827;color:#f8fafc}
-main{max-width:680px;margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{color:#55c8ff;font-size:27px;margin:12px 0}
-h2{color:#7dd3fc;font-size:20px;margin:0 0 10px}
-p{color:#cbd5e1;line-height:1.45}
-.box{background:#1e293b;padding:19px;border-radius:15px;margin:18px 0;border:1px solid #334155}
-label{display:block;margin-top:13px;color:#cbd5e1;font-size:14px}
-input,select{width:100%;padding:13px;margin-top:7px;border:1px solid #475569;border-radius:9px;background:#0f172a;color:white;font-size:16px}
-button{padding:13px 15px;border:0;border-radius:9px;background:#0284c7;color:white;font-size:15px;font-weight:bold;cursor:pointer}
-button.secondary{background:#475569}
-button.lang{min-width:105px;background:#0e7490}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-.result{margin-top:15px;padding:14px;background:#123b35;border-radius:9px;color:#bbf7d0;font-size:17px;overflow-wrap:anywhere;min-height:48px}
-.formula{color:#94a3b8;font-size:13px;margin-top:11px;line-height:1.5}
-footer{text-align:center;color:#94a3b8;padding:22px;font-size:13px}
-@media(max-width:420px){body{padding:12px}.box{padding:15px}.actions{grid-template-columns:1fr}}
+body{margin:0;padding:16px;background:#111827;color:#eef2f7;font-family:Arial,sans-serif}
+main{max-width:760px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:23px;color:#7dd3fc;margin:5px 0}
+.sub{margin:0;color:#9ca3af;font-size:13px}
+button,select,input{font:inherit}
+button{border:0;border-radius:9px;padding:13px 8px;background:#344256;color:#f8fafc;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(1px);filter:brightness(1.2)}
+.lang{background:#087e9b;padding:11px 14px}
+.calculator{background:linear-gradient(145deg,#283548,#1b2635);border:1px solid #536174;border-radius:22px;padding:16px;box-shadow:0 12px 30px #0006}
+.brand{display:flex;justify-content:space-between;align-items:center;color:#cbd5e1;font-size:12px;letter-spacing:1px;margin:2px 3px 12px}
+.screen{background:#c8d5b9;color:#1b2b20;border:5px solid #64748b;border-radius:9px;padding:10px 13px;min-height:100px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 2px 7px #0004}
+.screen-small{text-align:right;font-size:13px;min-height:18px;color:#415343;overflow-wrap:anywhere}
+.screen-main{text-align:right;font-family:monospace;font-size:clamp(28px,7vw,42px);font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+.screen-note{font-size:11px;color:#415343;text-align:left;margin-top:5px}
+.keypad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:13px}
+.keypad button{min-height:53px;font-size:17px;background:linear-gradient(#526176,#344256);box-shadow:inset 0 1px #ffffff22,0 3px 0 #111827}
+.keypad .function{background:linear-gradient(#64748b,#475569);font-size:14px}
+.keypad .operator{background:linear-gradient(#0e7490,#075985)}
+.keypad .danger{background:linear-gradient(#b45309,#92400e)}
+.keypad .equals{background:linear-gradient(#16a34a,#15803d);font-size:22px}
+.keypad .zero{grid-column:span 2}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 10px}
+.tabs button{background:#334155}
+.tabs button.active{background:#036b91;outline:2px solid #38bdf8}
+.panel{display:none;background:#1e293b;border:1px solid #3b4b60;border-radius:15px;padding:15px;margin-top:10px}
+.panel.active{display:block}
+.panel h2{margin:0 0 8px;color:#7dd3fc;font-size:19px}
+.panel p{color:#cbd5e1;font-size:13px;line-height:1.4}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.module-grid button{text-align:left;min-height:54px;background:#29384b;font-size:13px}
+.module-grid button span{display:block;color:#9fb0c4;font-size:11px;margin-top:4px;font-weight:400}
+label{display:block;color:#cbd5e1;font-size:13px;margin:12px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #526176;border-radius:9px;background:#0f172a;color:#fff;font-size:16px}
+.actions{display:flex;gap:8px;margin-top:13px}
+.actions button{flex:1;background:#087e9b}
+.actions button.clear{background:#475569}
+.result{margin-top:12px;background:#123b35;color:#bbf7d0;padding:13px;border-radius:9px;min-height:46px;overflow-wrap:anywhere;font-weight:700}
+.formula{color:#94a3b8;font-size:12px;margin-top:9px}
+.footer{text-align:center;color:#64748b;font-size:12px;padding:18px}
+@media(max-width:430px){body{padding:10px}.calculator{padding:11px}.keypad{gap:6px}.keypad button{min-height:49px;padding:9px 3px}.module-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div>
-<h1>⚡ Elektrotechnik-Rechner</h1>
-<p id="subtitle">Dein Rechner für die Elektrotechnik-Ausbildung.</p>
-</div>
-<button class="lang" id="langBtn" onclick="toggleLanguage()">TR Türkçe</button>
+ <div><h1>⚡ Elektrotechnik Rechner</h1><p class="sub" id="subtitle">Wissenschaftlicher Rechner und 13 Elektrotechnik-Tools</p></div>
+ <button class="lang" id="langBtn" onclick="toggleLanguage()">🇹🇷 Türkçe</button>
 </header>
 
-<section class="box">
-<h2 data-de="1. Ohmsches Gesetz" data-tr="1. Ohm Kanunu">1. Ohmsches Gesetz</h2>
-<p data-de="Gib zwei Werte ein. Der dritte Wert wird berechnet." data-tr="İki değer gir. Üçüncü değer hesaplanır.">Gib zwei Werte ein. Der dritte Wert wird berechnet.</p>
-<label data-de="Spannung U (V)" data-tr="Gerilim U (V)">Spannung U (V)</label>
-<input id="ohmU" type="number" step="any" placeholder="z. B. 230">
-<label data-de="Stromstärke I (A)" data-tr="Akım I (A)">Stromstärke I (A)</label>
-<input id="ohmI" type="number" step="any" placeholder="z. B. 2">
-<label data-de="Widerstand R (Ω)" data-tr="Direnç R (Ω)">Widerstand R (Ω)</label>
-<input id="ohmR" type="number" step="any" placeholder="z. B. 115">
-<div class="actions">
-<button onclick="ohmCalc()" data-de="Berechnen" data-tr="Hesapla">Berechnen</button>
-<button class="secondary" onclick="clearGroup(['ohmU','ohmI','ohmR'],'ohmResult')" data-de="Zurücksetzen" data-tr="Temizle">Zurücksetzen</button>
+<section class="calculator">
+ <div class="brand"><strong>ELEKTROTECHNIK · FX STYLE</strong><span>SCIENTIFIC</span></div>
+ <div class="screen">
+  <div class="screen-small" id="expression">0</div>
+  <div class="screen-main" id="display">0</div>
+  <div class="screen-note" id="screenNote">Bereit</div>
+ </div>
+ <div class="keypad">
+  <button class="function" onclick="insertFunc('sin(')">sin</button>
+  <button class="function" onclick="insertFunc('cos(')">cos</button>
+  <button class="function" onclick="insertFunc('tan(')">tan</button>
+  <button class="function" onclick="insertFunc('sqrt(')">√</button>
+  <button class="danger" onclick="allClear()">AC</button>
+  <button class="function" onclick="insertFunc('(')">(</button>
+  <button class="function" onclick="insertFunc(')')">)</button>
+  <button class="function" onclick="insertFunc('^2')">x²</button>
+  <button class="function" onclick="insertFunc('^')">xʸ</button>
+  <button class="danger" onclick="backspace()">DEL</button>
+  <button onclick="digit('7')">7</button><button onclick="digit('8')">8</button><button onclick="digit('9')">9</button>
+  <button class="operator" onclick="digit('/')">÷</button><button class="function" onclick="insertFunc('π')">π</button>
+  <button onclick="digit('4')">4</button><button onclick="digit('5')">5</button><button onclick="digit('6')">6</button>
+  <button class="operator" onclick="digit('*')">×</button><button class="function" onclick="insertFunc('e')">e</button>
+  <button onclick="digit('1')">1</button><button onclick="digit('2')">2</button><button onclick="digit('3')">3</button>
+  <button class="operator" onclick="digit('-')">−</button><button class="function" onclick="insertFunc('/100')">%</button>
+  <button class="zero" onclick="digit('0')">0</button><button onclick="digit('.')">.</button>
+  <button class="operator" onclick="digit('+')">+</button><button class="equals" onclick="calculate()">=</button>
+ </div>
+</section>
+
+<div class="tabs">
+ <button id="normalTab" class="active" onclick="showPanel('normal')">🧮 <span data-de="Rechner" data-tr="Hesap Makinesi">Rechner</span></button>
+ <button id="electroTab" onclick="showPanel('electro')">⚡ <span data-de="Elektrotechnik" data-tr="Elektrotechnik">Elektrotechnik</span></button>
 </div>
-<div class="result" id="ohmResult">Ergebnis erscheint hier.</div>
-<div class="formula">U = R · I | I = U / R | R = U / I</div>
+
+<section class="panel active" id="normal">
+ <h2 data-de="Wissenschaftlicher Rechner" data-tr="Bilimsel Hesap Makinesi">Wissenschaftlicher Rechner</h2>
+ <p data-de="Nutze die Tasten wie bei einem wissenschaftlichen Taschenrechner. Trigonometrische Funktionen arbeiten im Gradmodus (DEG)." data-tr="Tuşları bilimsel hesap makinesi gibi kullan. Trigonometrik fonksiyonlar derece (DEG) modundadır.">Nutze die Tasten wie bei einem wissenschaftlichen Taschenrechner. Trigonometrische Funktionen arbeiten im Gradmodus (DEG).</p>
+ <div class="formula">sin · cos · tan · √ · x² · xʸ · π · e</div>
 </section>
 
-<section class="box">
-<h2 data-de="2. Elektrische Leistung" data-tr="2. Elektriksel Güç">2. Elektrische Leistung</h2>
-<p data-de="Gib zwei Werte ein. Der dritte Wert wird berechnet." data-tr="İki değer gir. Üçüncü değer hesaplanır.">Gib zwei Werte ein. Der dritte Wert wird berechnet.</p>
-<label>Spannung U (V) / Gerilim U (V)</label>
-<input id="powU" type="number" step="any" placeholder="230">
-<label>Stromstärke I (A) / Akım I (A)</label>
-<input id="powI" type="number" step="any" placeholder="2">
-<label>Leistung P (W) / Güç P (W)</label>
-<input id="powP" type="number" step="any" placeholder="460">
-<div class="actions">
-<button onclick="powerCalc()" data-de="Berechnen" data-tr="Hesapla">Berechnen</button>
-<button class="secondary" onclick="clearGroup(['powU','powI','powP'],'powResult')" data-de="Zurücksetzen" data-tr="Temizle">Zurücksetzen</button>
-</div>
-<div class="result" id="powResult">Ergebnis erscheint hier.</div>
-<div class="formula">P = U · I | P = I² · R | P = U² / R</div>
+<section class="panel" id="electro">
+ <h2 data-de="Elektrotechnik-Werkzeuge" data-tr="Elektroteknik Araçları">Elektrotechnik-Werkzeuge</h2>
+ <p data-de="Wähle einen Bereich. Die Berechnung erscheint im Display und im Ergebnisfeld." data-tr="Bir konu seç. Hesaplama ekranda ve sonuç alanında görünür.">Wähle einen Bereich. Die Berechnung erscheint im Display und im Ergebnisfeld.</p>
+ <div class="module-grid" id="moduleGrid"></div>
+ <div id="moduleForm"></div>
 </section>
-
-<section class="box">
-<h2 data-de="3. Elektrische Arbeit" data-tr="3. Elektriksel İş">3. Elektrische Arbeit</h2>
-<label>Leistung P (W) / Güç P (W)</label>
-<input id="workP" type="number" step="any" placeholder="1000">
-<label data-de="Zeit t (Stunden)" data-tr="Süre t (saat)">Zeit t (Stunden)</label>
-<input id="workT" type="number" step="any" placeholder="2">
-<div class="actions">
-<button onclick="workCalc()" data-de="Berechnen" data-tr="Hesapla">Berechnen</button>
-<button class="secondary" onclick="clearGroup(['workP','workT'],'workResult')" data-de="Zurücksetzen" data-tr="Temizle">Zurücksetzen</button>
-</div>
-<div class="result" id="workResult">Ergebnis erscheint hier.</div>
-<div class="formula">W = P · t | Wh und kWh</div>
-</section>
-
-<section class="box">
-<h2 data-de="4. Reihenschaltung" data-tr="4. Seri Bağlantı">4. Reihenschaltung</h2>
-<label>R1 (Ω)</label><input id="series1" type="number" step="any">
-<label>R2 (Ω)</label><input id="series2" type="number" step="any">
-<label data-de="R3 (Ω), optional" data-tr="R3 (Ω), isteğe bağlı">R3 (Ω), optional</label><input id="series3" type="number" step="any">
-<div class="actions">
-<button onclick="seriesCalc()" data-de="Berechnen" data-tr="Hesapla">Berechnen</button>
-<button class="secondary" onclick="clearGroup(['series1','series2','series3'],'seriesResult')" data-de="Zurücksetzen" data-tr="Temizle">Zurücksetzen</button>
-</div>
-<div class="result" id="seriesResult">Ergebnis erscheint hier.</div>
-<div class="formula">Rges = R1 + R2 + R3</div>
-</section>
-
-<section class="box">
-<h2 data-de="5. Parallelschaltung" data-tr="5. Paralel Bağlantı">5. Parallelschaltung</h2>
-<label>R1 (Ω)</label><input id="parallel1" type="number" step="any">
-<label>R2 (Ω)</label><input id="parallel2" type="number" step="any">
-<label data-de="R3 (Ω), optional" data-tr="R3 (Ω), isteğe bağlı">R3 (Ω), optional</label><input id="parallel3" type="number" step="any">
-<div class="actions">
-<button onclick="parallelCalc()" data-de="Berechnen" data-tr="Hesapla">Berechnen</button>
-<button class="secondary" onclick="clearGroup(['parallel1','parallel2','parallel3'],'parallelResult')" data-de="Zurücksetzen" data-tr="Temizle">Zurücksetzen</button>
-</div>
-<div class="result" id="parallelResult">Ergebnis erscheint hier.</div>
-<div class="formula">1/Rges = 1/R1 + 1/R2 + 1/R3</div>
-</section>
-
-<section class="box">
-<h2 data-de="6. Einheiten umrechnen" data-tr="6. Birim Dönüştürme">6. Einheiten umrechnen</h2>
-<label data-de="Wert" data-tr="Değer">Wert</label>
-<input id="unitValue" type="number" step="any">
-<label data-de="Umrechnung" data-tr="Dönüşüm">Umrechnung</label>
-<select id="unitMode">
-<option value="mA_A">mA → A</option>
-<option value="A_mA">A → mA</option>
-<option value="kW_W">kW → W</option>
-<option value="W_kW">W → kW</option>
-<option value="Wh_kWh">Wh → kWh</option>
-<option value="kWh_Wh">kWh → Wh</option>
-<option value="cm_m">cm → m</option>
-<option value="mm_m">mm → m</option>
-<option value="kV_V">kV → V</option>
-<option value="V_kV">V → kV</option>
-<option value="mm2_cm2">mm² → cm²</option>
-<option value="cm2_mm2">cm² → mm²</option>
-</select>
-<div class="actions">
-<button onclick="unitCalc()" data-de="Umrechnen" data-tr="Dönüştür">Umrechnen</button>
-<button class="secondary" onclick="clearGroup(['unitValue'],'unitResult')" data-de="Zurücksetzen" data-tr="Temizle">Zurücksetzen</button>
-</div>
-<div class="result" id="unitResult">Ergebnis erscheint hier.</div>
-</section>
-
-<section class="box">
-<h2 data-de="7. Mechanische Arbeit und Leistung" data-tr="7. Mekanik İş ve Güç">7. Mechanische Arbeit und Leistung</h2>
-<label data-de="Kraft F (N)" data-tr="Kuvvet F (N)">Kraft F (N)</label>
-<input id="mechF" type="number" step="any">
-<label data-de="Weg s (m)" data-tr="Yol s (m)">Weg s (m)</label>
-<input id="mechS" type="number" step="any">
-<button onclick="mechanicalWork()" data-de="Arbeit berechnen" data-tr="İşi hesapla">Arbeit berechnen</button>
-<div class="result" id="mechWorkResult">Ergebnis erscheint hier.</div>
-<label>Arbeit W (J) / İş W (J)</label>
-<input id="mechW" type="number" step="any">
-<label data-de="Zeit t (s)" data-tr="Süre t (s)">Zeit t (s)</label>
-<input id="mechT" type="number" step="any">
-<button onclick="mechanicalPower()" data-de="Leistung berechnen" data-tr="Gücü hesapla">Leistung berechnen</button>
-<div class="result" id="mechPowerResult">Ergebnis erscheint hier.</div>
-<div class="formula">W = F · s | P = W / t</div>
-</section>
-
-<section class="box">
-<h2 data-de="8. Elektrische Ladung" data-tr="8. Elektrik Yükü">8. Elektrische Ladung</h2>
-<label>Stromstärke I (A) / Akım I (A)</label>
-<input id="chargeI" type="number" step="any">
-<label data-de="Zeit t (s)" data-tr="Süre t (s)">Zeit t (s)</label>
-<input id="chargeT" type="number" step="any">
-<button onclick="chargeCalc()" data-de="Ladung berechnen" data-tr="Yükü hesapla">Ladung berechnen</button>
-<div class="result" id="chargeResult">Ergebnis erscheint hier.</div>
-<div class="formula">Q = I · t (Coulomb)</div>
-</section>
-
-<section class="box">
-<h2 data-de="9. Spannung aus Arbeit und Ladung" data-tr="9. İş ve Yükten Gerilim">9. Spannung aus Arbeit und Ladung</h2>
-<label data-de="Elektrische Arbeit W (J)" data-tr="Elektriksel iş W (J)">Elektrische Arbeit W (J)</label>
-<input id="voltW" type="number" step="any">
-<label data-de="Ladung Q (C)" data-tr="Yük Q (C)">Ladung Q (C)</label>
-<input id="voltQ" type="number" step="any">
-<button onclick="voltageCalc()" data-de="Spannung berechnen" data-tr="Gerilimi hesapla">Spannung berechnen</button>
-<div class="result" id="voltageResult">Ergebnis erscheint hier.</div>
-<div class="formula">U = W / Q</div>
-</section>
-
-<section class="box">
-<h2 data-de="10. Gewichtskraft" data-tr="10. Ağırlık Kuvveti">10. Gewichtskraft</h2>
-<label data-de="Masse m (kg)" data-tr="Kütle m (kg)">Masse m (kg)</label>
-<input id="mass" type="number" step="any">
-<label data-de="Erdbeschleunigung g (m/s²)" data-tr="Yerçekimi ivmesi g (m/s²)">Erdbeschleunigung g (m/s²)</label>
-<input id="gravity" type="number" step="any" value="9.81">
-<button onclick="weightCalc()" data-de="Gewichtskraft berechnen" data-tr="Ağırlık kuvvetini hesapla">Gewichtskraft berechnen</button>
-<div class="result" id="weightResult">Ergebnis erscheint hier.</div>
-<div class="formula">FG = m · g</div>
-</section>
-
-<section class="box">
-<h2 data-de="11. Hubarbeit" data-tr="11. Kaldırma İşi">11. Hubarbeit</h2>
-<label data-de="Masse m (kg)" data-tr="Kütle m (kg)">Masse m (kg)</label>
-<input id="liftM" type="number" step="any">
-<label data-de="Höhe h (m)" data-tr="Yükseklik h (m)">Höhe h (m)</label>
-<input id="liftH" type="number" step="any">
-<label>g (m/s²)</label>
-<input id="liftG" type="number" step="any" value="9.81">
-<button onclick="liftCalc()" data-de="Hubarbeit berechnen" data-tr="Kaldırma işini hesapla">Hubarbeit berechnen</button>
-<div class="result" id="liftResult">Ergebnis erscheint hier.</div>
-<div class="formula">W = m · g · h</div>
-</section>
-
-<section class="box">
-<h2 data-de="12. Wirkungsgrad" data-tr="12. Verim">12. Wirkungsgrad</h2>
-<label data-de="Nutzleistung Pab (W)" data-tr="Çıkış gücü Pab (W)">Nutzleistung Pab (W)</label>
-<input id="etaOut" type="number" step="any">
-<label data-de="Zugeführte Leistung Pzu (W)" data-tr="Giriş gücü Pzu (W)">Zugeführte Leistung Pzu (W)</label>
-<input id="etaIn" type="number" step="any">
-<button onclick="efficiencyCalc()" data-de="Wirkungsgrad berechnen" data-tr="Verimi hesapla">Wirkungsgrad berechnen</button>
-<div class="result" id="etaResult">Ergebnis erscheint hier.</div>
-<div class="formula">η = Pab / Pzu · 100 %</div>
-</section>
-
-<section class="box">
-<h2 data-de="13. Drehstromleistung" data-tr="13. Üç Fazlı Güç">13. Drehstromleistung</h2>
-<label data-de="Leiterspannung U (V)" data-tr="Hat gerilimi U (V)">Leiterspannung U (V)</label>
-<input id="threeU" type="number" step="any" placeholder="400">
-<label data-de="Leiterstrom I (A)" data-tr="Hat akımı I (A)">Leiterstrom I (A)</label>
-<input id="threeI" type="number" step="any">
-<label data-de="Leistungsfaktor cos φ (0 bis 1)" data-tr="Güç faktörü cos φ (0 ile 1 arası)">Leistungsfaktor cos φ (0 bis 1)</label>
-<input id="threeCos" type="number" step="any" value="1">
-<button onclick="threePhaseCalc()" data-de="Drehstromleistung berechnen" data-tr="Üç fazlı gücü hesapla">Drehstromleistung berechnen</button>
-<div class="result" id="threeResult">Ergebnis erscheint hier.</div>
-<div class="formula">P = √3 · U · I · cos φ</div>
-</section>
-
-<footer>Elektrotechnik-Rechner · Lernhilfe / Eğitim yardımcısı ⚡</footer>
+<div class="footer">Elektrotechnik Rechner · Lernhilfe / Eğitim yardımcısı ⚡</div>
 </main>
 
 <script>
-let language='de';
+let language='de', expr='', justEvaluated=false, activeModule=null;
+const $=id=>document.getElementById(id);
 
 function toggleLanguage(){
  language=language==='de'?'tr':'de';
  document.documentElement.lang=language;
- document.getElementById('langBtn').textContent=language==='de'?'TR Türkçe':'DE Deutsch';
- document.getElementById('subtitle').textContent=language==='de'
- ?'Dein Rechner für die Elektrotechnik-Ausbildung.'
- :'Elektrik Ausbildung eğitimin için hesap makinen.';
- document.querySelectorAll('[data-de][data-tr]').forEach(el=>{
-  el.textContent=el.dataset[language];
- });
- document.querySelectorAll('.result').forEach(el=>{
-  if(el.dataset.empty==='1'){
-   el.textContent=language==='de'?'Ergebnis erscheint hier.':'Sonuç burada görünür.';
-  }
- });
+ $('langBtn').textContent=language==='de'?'🇹🇷 Türkçe':'🇩🇪 Deutsch';
+ $('subtitle').textContent=language==='de'?'Wissenschaftlicher Rechner und 13 Elektrotechnik-Tools':'Bilimsel hesap makinesi ve 13 elektroteknik aracı';
+ document.querySelectorAll('[data-de][data-tr]').forEach(el=>el.textContent=el.dataset[language]);
+ $('screenNote').textContent=language==='de'?'Bereit':'Hazır';
+ renderModules();
+ if(activeModule!==null) openModule(activeModule);
 }
 
-function v(id){
- let s=document.getElementById(id).value;
- return s===''?null:Number(s);
-}
-function out(id,s){
- const el=document.getElementById(id);
- el.textContent=s;
- el.dataset.empty='0';
-}
-function f(n){return Number(n.toPrecision(5)).toString()}
-function err(id,type='invalid'){
- const m={
-  de:{invalid:'Bitte gültige Werte eingeben.',two:'Bitte genau zwei Werte eingeben.',empty:'Bitte alle erforderlichen Werte eingeben.',zero:'Der Divisor darf nicht 0 sein.'},
-  tr:{invalid:'Lütfen geçerli değerler gir.',two:'Lütfen tam olarak iki değer gir.',empty:'Lütfen gerekli tüm değerleri gir.',zero:'Bölen değer 0 olamaz.'}
- };
- out(id,m[language][type]);
-}
-function clearGroup(ids,result){
- ids.forEach(id=>document.getElementById(id).value='');
- const el=document.getElementById(result);
- el.dataset.empty='1';
- out(result,language==='de'?'Ergebnis erscheint hier.':'Sonuç burada görünür.');
+function showPanel(which){
+ $('normal').classList.toggle('active',which==='normal');
+ $('electro').classList.toggle('active',which==='electro');
+ $('normalTab').classList.toggle('active',which==='normal');
+ $('electroTab').classList.toggle('active',which==='electro');
 }
 
-function ohmCalc(){
- let U=v('ohmU'),I=v('ohmI'),R=v('ohmR');
- if([U,I,R].filter(x=>x!==null).length!==2)return err('ohmResult','two');
- if(![U,I,R].filter(x=>x!==null).every(x=>Number.isFinite(x)&&x>=0))return err('ohmResult');
- let x,l,u;
- if(U!==null&&I!==null){
-  if(I===0)return err('ohmResult','zero');
-  x=U/I;l='R';u='Ω';document.getElementById('ohmR').value=f(x);
- }else if(U!==null&&R!==null){
-  if(R===0)return err('ohmResult','zero');
-  x=U/R;l='I';u='A';document.getElementById('ohmI').value=f(x);
- }else{
-  x=I*R;l='U';u='V';document.getElementById('ohmU').value=f(x);
+function digit(x){
+ if(justEvaluated&&!'+-*/^'.includes(x))expr='';
+ justEvaluated=false;
+ expr+=x;
+ updateDisplay();
+}
+
+function insertFunc(x){
+ if(justEvaluated){expr='';justEvaluated=false;}
+ expr+=x;
+ updateDisplay();
+}
+
+function allClear(){
+ expr='';
+ justEvaluated=false;
+ updateDisplay();
+ $('screenNote').textContent=language==='de'?'Gelöscht':'Temizlendi';
+}
+
+function backspace(){
+ expr=expr.slice(0,-1);
+ justEvaluated=false;
+ updateDisplay();
+}
+
+function updateDisplay(){
+ $('expression').textContent=expr||'0';
+ $('display').textContent=expr?expr.replaceAll('*','×').replaceAll('/','÷'):'0';
+}
+
+function calculate(){
+ try{
+  if(!expr.trim())return;
+  let safe=expr.replaceAll('π','Math.PI')
+   .replace(/\be\b/g,'Math.E')
+   .replaceAll('sqrt(','Math.sqrt(')
+   .replaceAll('sin(','Math.sin(')
+   .replaceAll('cos(','Math.cos(')
+   .replaceAll('tan(','Math.tan(')
+   .replace(/\^/g,'**');
+
+  safe=safe.replace(/Math\.(sin|cos|tan)\(([^()]*)\)/g,
+   (_,fn,v)=>`Math.${fn}((${v})*Math.PI/180)`);
+
+  if(!/^[0-9+\-*/().\sA-Za-z]*$/.test(safe)||
+     /Math\.(?!PI|E|sqrt|sin|cos|tan)/.test(safe))throw Error('invalid');
+
+  const result=Function('"use strict";return ('+safe+')')();
+  if(!Number.isFinite(result))throw Error('invalid');
+
+  const rounded=Number(result.toPrecision(10));
+  $('expression').textContent=expr+' =';
+  $('display').textContent=String(rounded);
+  $('screenNote').textContent=language==='de'?'Ergebnis':'Sonuç';
+  expr=String(rounded);
+  justEvaluated=true;
+ }catch(e){
+  $('screenNote').textContent=language==='de'?'Eingabe prüfen':'İşlemi kontrol et';
  }
- out('ohmResult',l+' = '+f(x)+' '+u);
 }
 
-function powerCalc(){
- let U=v('powU'),I=v('powI'),P=v('powP');
- if([U,I,P].filter(x=>x!==null).length!==2)return err('powResult','two');
- if(![U,I,P].filter(x=>x!==null).every(x=>Number.isFinite(x)&&x>=0))return err('powResult');
- let x,l,u;
- if(U!==null&&I!==null){
-  x=U*I;l='P';u='W';document.getElementById('powP').value=f(x);
- }else if(U!==null&&P!==null){
-  if(U===0)return err('powResult','zero');
-  x=P/U;l='I';u='A';document.getElementById('powI').value=f(x);
+const modules=[
+ {de:'Ohmsches Gesetz',tr:'Ohm Kanunu',fields:[['U','Spannung U (V)','Gerilim U (V)'],['I','Stromstärke I (A)','Akım I (A)'],['R','Widerstand R (Ω)','Direnç R (Ω)']],formula:'U = R · I'},
+ {de:'Elektrische Leistung',tr:'Elektriksel Güç',fields:[['U','Spannung U (V)','Gerilim U (V)'],['I','Stromstärke I (A)','Akım I (A)']],formula:'P = U · I'},
+ {de:'Elektrische Arbeit',tr:'Elektriksel İş',fields:[['P','Leistung P (W)','Güç P (W)'],['t','Zeit t (Stunden)','Süre t (saat)']],formula:'W = P · t'},
+ {de:'Reihenschaltung',tr:'Seri Bağlantı',fields:[['R1','R1 (Ω)','R1 (Ω)'],['R2','R2 (Ω)','R2 (Ω)'],['R3','R3 (Ω), optional','R3 (Ω), isteğe bağlı']],formula:'Rges = R1 + R2 + R3'},
+ {de:'Parallelschaltung',tr:'Paralel Bağlantı',fields:[['R1','R1 (Ω)','R1 (Ω)'],['R2','R2 (Ω)','R2 (Ω)'],['R3','R3 (Ω), optional','R3 (Ω), isteğe bağlı']],formula:'1/Rges = 1/R1 + 1/R2 + 1/R3'},
+ {de:'Einheiten umrechnen',tr:'Birim Dönüştürme',fields:[['x','Wert','Değer']],formula:'Einheiten / Birimler'},
+ {de:'Mechanische Arbeit und Leistung',tr:'Mekanik İş ve Güç',fields:[['F','Kraft F (N)','Kuvvet F (N)'],['s','Weg s (m)','Yol s (m)'],['t','Zeit t (s)','Süre t (s)']],formula:'W = F · s | P = W / t'},
+ {de:'Elektrische Ladung',tr:'Elektrik Yükü',fields:[['I','Stromstärke I (A)','Akım I (A)'],['t','Zeit t (s)','Süre t (s)']],formula:'Q = I · t'},
+ {de:'Spannung aus Arbeit und Ladung',tr:'İş ve Yükten Gerilim',fields:[['W','Elektrische Arbeit W (J)','Elektriksel iş W (J)'],['Q','Ladung Q (C)','Yük Q (C)']],formula:'U = W / Q'},
+ {de:'Gewichtskraft',tr:'Ağırlık Kuvveti',fields:[['m','Masse m (kg)','Kütle m (kg)'],['g','Erdbeschleunigung g (m/s²)','Yerçekimi ivmesi g (m/s²)']],formula:'FG = m · g'},
+ {de:'Hubarbeit',tr:'Kaldırma İşi',fields:[['m','Masse m (kg)','Kütle m (kg)'],['h','Höhe h (m)','Yükseklik h (m)'],['g','g (m/s²)','g (m/s²)']],formula:'W = m · g · h'},
+ {de:'Wirkungsgrad',tr:'Verim',fields:[['out','Nutzleistung Pab (W)','Çıkış gücü Pab (W)'],['in','Zugeführte Leistung Pzu (W)','Giriş gücü Pzu (W)']],formula:'η = Pab / Pzu · 100 %'},
+ {de:'Drehstromleistung',tr:'Üç Fazlı Güç',fields:[['U','Leiterspannung U (V)','Hat gerilimi U (V)'],['I','Leiterstrom I (A)','Hat akımı I (A)'],['c','Leistungsfaktor cos φ (0 bis 1)','Güç faktörü cos φ (0 ile 1 arası)']],formula:'P = √3 · U · I · cos φ'}
+];
+
+function renderModules(){
+ $('moduleGrid').innerHTML=modules.map((m,i)=>
+  `<button onclick="openModule(${i})">${i+1}. ${m[language]}<span>${m.formula}</span></button>`
+ ).join('');
+}
+
+function openModule(i){
+ activeModule=i;
+ const m=modules[i];
+ let html=`<div class="panel" style="display:block;margin-top:12px">
+ <h2>${i+1}. ${m[language]}</h2><div class="formula">${m.formula}</div>`;
+
+ if(i===5){
+  html+=`<label>${language==='de'?'Wert':'Değer'}</label>
+  <input id="f_x" type="number" step="any">
+  <label>${language==='de'?'Umrechnung':'Dönüşüm'}</label>
+  <select id="f_mode">
+  <option value="0.001|A">mA → A</option>
+  <option value="1000|mA">A → mA</option>
+  <option value="1000|W">kW → W</option>
+  <option value="0.001|kW">W → kW</option>
+  <option value="0.001|kWh">Wh → kWh</option>
+  <option value="1000|Wh">kWh → Wh</option>
+  <option value="0.01|m">cm → m</option>
+  <option value="0.001|m">mm → m</option>
+  <option value="1000|V">kV → V</option>
+  <option value="0.001|kV">V → kV</option>
+  <option value="0.01|cm²">mm² → cm²</option>
+  <option value="100|mm²">cm² → mm²</option>
+  </select>`;
  }else{
-  if(I===0)return err('powResult','zero');
-  x=P/I;l='U';u='V';document.getElementById('powU').value=f(x);
+  m.fields.forEach(([id,de,tr])=>{
+   html+=`<label>${language==='de'?de:tr}</label>
+   <input id="f_${id}" type="number" step="any" ${id==='g'?'value="9.81"':''}>`;
+  });
  }
- out('powResult',l+' = '+f(x)+' '+u);
+
+ html+=`<div class="actions">
+ <button onclick="runModule(${i})">${language==='de'?'Berechnen':'Hesapla'}</button>
+ <button class="clear" onclick="clearModule(${i})">${language==='de'?'Löschen':'Temizle'}</button>
+ </div>
+ <div class="result" id="moduleResult">${language==='de'?'Ergebnis erscheint hier.':'Sonuç burada görünür.'}</div>
+ </div>`;
+
+ $('moduleForm').innerHTML=html;
 }
 
-function workCalc(){
- let p=v('workP'),t=v('workT');
- if(p===null||t===null||!Number.isFinite(p)||!Number.isFinite(t)||p<0||t<0)return err('workResult','empty');
- let wh=p*t;
- out('workResult',f(wh)+' Wh = '+f(wh/1000)+' kWh');
+function num(id){
+ let e=$('f_'+id);
+ return e&&e.value!==''?Number(e.value):null;
 }
 
-function seriesCalc(){
- let a=['series1','series2','series3'].map(v).filter(x=>x!==null);
- if(a.length<2||!a.every(x=>Number.isFinite(x)&&x>=0))return err('seriesResult','empty');
- out('seriesResult','Rges = '+f(a.reduce((x,y)=>x+y,0))+' Ω');
+function fmt(n){return Number(n.toPrecision(6)).toString()}
+
+function runModule(i){
+ let r='',x;
+ const bad=language==='de'?'Bitte gültige Werte eingeben.':'Lütfen geçerli değerler girin.';
+ const get=ids=>ids.map(num);
+
+ switch(i){
+ case 0:{
+  let [U,I,R]=get(['U','I','R']);
+  let a=[U,I,R].filter(v=>v!==null);
+  if(a.length!==2||a.some(v=>!Number.isFinite(v)||v<0)){r=bad;break}
+  if(U!==null&&I!==null&&I!==0){x=U/I;r=`R = ${fmt(x)} Ω`}
+  else if(U!==null&&R!==null&&R!==0){x=U/R;r=`I = ${fmt(x)} A`}
+  else if(I!==null&&R!==null){x=I*R;r=`U = ${fmt(x)} V`}
+  else r=bad;
+  break;
+ }
+ case 1:{
+  let [U,I]=get(['U','I']);
+  if(U===null||I===null||U<0||I<0){r=bad;break}
+  x=U*I;r=`P = ${fmt(x)} W`;break;
+ }
+ case 2:{
+  let [P,t]=get(['P','t']);
+  if(P===null||t===null||P<0||t<0){r=bad;break}
+  x=P*t;r=`${fmt(x)} Wh = ${fmt(x/1000)} kWh`;break;
+ }
+ case 3:{
+  let a=get(['R1','R2','R3']).filter(v=>v!==null);
+  if(a.length<2||a.some(v=>v<0)){r=bad;break}
+  r=`Rges = ${fmt(a.reduce((p,c)=>p+c,0))} Ω`;break;
+ }
+ case 4:{
+  let a=get(['R1','R2','R3']).filter(v=>v!==null);
+  if(a.length<2||a.some(v=>v<=0)){r=bad;break}
+  r=`Rges = ${fmt(1/a.reduce((p,c)=>p+1/c,0))} Ω`;break;
+ }
+ case 5:{
+  let v=num('x'),parts=$('f_mode').value.split('|');
+  if(v===null){r=bad;break}
+  r=`${fmt(v*Number(parts[0]))} ${parts[1]}`;break;
+ }
+ case 6:{
+  let [F,s,t]=get(['F','s','t']);
+  if(F===null||s===null||t===null||F<0||s<0||t<=0){r=bad;break}
+  r=`W = ${fmt(F*s)} J · P = ${fmt(F*s/t)} W`;break;
+ }
+ case 7:{
+  let [I,t]=get(['I','t']);
+  if(I===null||t===null||I<0||t<0){r=bad;break}
+  r=`Q = ${fmt(I*t)} C`;break;
+ }
+ case 8:{
+  let [W,Q]=get(['W','Q']);
+  if(W===null||Q===null||W<0||Q<=0){r=bad;break}
+  r=`U = ${fmt(W/Q)} V`;break;
+ }
+ case 9:{
+  let [m,g]=get(['m','g']);
+  if(m===null||g===null||m<0||g<0){r=bad;break}
+  r=`FG = ${fmt(m*g)} N`;break;
+ }
+ case 10:{
+  let [m,h,g]=get(['m','h','g']);
+  if(m===null||h===null||g===null||m<0||h<0||g<0){r=bad;break}
+  r=`W = ${fmt(m*g*h)} J`;break;
+ }
+ case 11:{
+  let [a,b]=get(['out','in']);
+  if(a===null||b===null||a<0||b<=0||a>b){r=bad;break}
+  r=`η = ${fmt(a/b*100)} %`;break;
+ }
+ case 12:{
+  let [U,I,c]=get(['U','I','c']);
+  if(U===null||I===null||c===null||U<0||I<0||c<0||c>1){r=bad;break}
+  r=`P = ${fmt(Math.sqrt(3)*U*I*c)} W`;break;
+ }
+ }
+
+ $('moduleResult').textContent=r;
+ if(r!==bad){
+  $('expression').textContent=modules[i].formula;
+  $('display').textContent=r;
+  $('screenNote').textContent=language==='de'?'Ergebnis':'Sonuç';
+ }
 }
 
-function parallelCalc(){
- let a=['parallel1','parallel2','parallel3'].map(v).filter(x=>x!==null);
- if(a.length<2||!a.every(x=>Number.isFinite(x)&&x>0))return err('parallelResult','invalid');
- out('parallelResult','Rges = '+f(1/a.reduce((s,x)=>s+1/x,0))+' Ω');
-}
+function clearModule(i){openModule(i)}
 
-function unitCalc(){
- let x=v('unitValue');
- if(x===null||!Number.isFinite(x))return err('unitResult','empty');
- let m={
-  mA_A:[.001,'A'],A_mA:[1000,'mA'],
-  kW_W:[1000,'W'],W_kW:[.001,'kW'],
-  Wh_kWh:[.001,'kWh'],kWh_Wh:[1000,'Wh'],
-  cm_m:[.01,'m'],mm_m:[.001,'m'],
-  kV_V:[1000,'V'],V_kV:[.001,'kV'],
-  mm2_cm2:[.01,'cm²'],cm2_mm2:[100,'mm²']
- }[document.getElementById('unitMode').value];
- out('unitResult',f(x*m[0])+' '+m[1]);
-}
-
-function mechanicalWork(){
- let F=v('mechF'),s=v('mechS');
- if(F===null||s===null||!Number.isFinite(F)||!Number.isFinite(s)||F<0||s<0)return err('mechWorkResult','empty');
- out('mechWorkResult','W = '+f(F*s)+' J');
-}
-
-function mechanicalPower(){
- let W=v('mechW'),t=v('mechT');
- if(W===null||t===null||!Number.isFinite(W)||!Number.isFinite(t)||W<0||t<=0)return err('mechPowerResult','invalid');
- out('mechPowerResult','P = '+f(W/t)+' W');
-}
-
-function chargeCalc(){
- let I=v('chargeI'),t=v('chargeT');
- if(I===null||t===null||!Number.isFinite(I)||!Number.isFinite(t)||I<0||t<0)return err('chargeResult','empty');
- out('chargeResult','Q = '+f(I*t)+' C');
-}
-
-function voltageCalc(){
- let W=v('voltW'),Q=v('voltQ');
- if(W===null||Q===null||!Number.isFinite(W)||!Number.isFinite(Q)||W<0||Q<=0)return err('voltageResult','invalid');
- out('voltageResult','U = '+f(W/Q)+' V');
-}
-
-function weightCalc(){
- let m=v('mass'),g=v('gravity');
- if(m===null||g===null||!Number.isFinite(m)||!Number.isFinite(g)||m<0||g<0)return err('weightResult','empty');
- out('weightResult','FG = '+f(m*g)+' N');
-}
-
-function liftCalc(){
- let m=v('liftM'),h=v('liftH'),g=v('liftG');
- if([m,h,g].some(x=>x===null||!Number.isFinite(x)||x<0))return err('liftResult','empty');
- out('liftResult','W = '+f(m*g*h)+' J');
-}
-
-function efficiencyCalc(){
- let a=v('etaOut'),b=v('etaIn');
- if(a===null||b===null||!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<=0||a>b)return err('etaResult','invalid');
- out('etaResult','η = '+f(a/b*100)+' %');
-}
-
-function threePhaseCalc(){
- let U=v('threeU'),I=v('threeI'),c=v('threeCos');
- if([U,I,c].some(x=>x===null||!Number.isFinite(x)||x<0)||c>1)return err('threeResult','invalid');
- out('threeResult','P = '+f(Math.sqrt(3)*U*I*c)+' W');
-}
+renderModules();
+updateDisplay();
 </script>
 </body>
 </html>
