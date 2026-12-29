@@ -1,359 +1,277 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">
- <link rel="icon" type="image/png" href="a_detailed_app_icon_graphic_a_rounded_square_dark.png">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" type="image/png" href="a_detailed_app_icon_graphic_a_rounded_square_dark.png">
 <link rel="apple-touch-icon" href="a_detailed_app_icon_graphic_a_rounded_square_dark.png">
-<title>Elektrotechnik Rechner</title>
+<title>Elektrotechnik Rechner 2.0</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark}
-body{margin:0;padding:16px;background:#111827;color:#eef2f7;font-family:Arial,sans-serif}
-main{max-width:760px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-h1{font-size:23px;color:#7dd3fc;margin:5px 0}
-.sub{margin:0;color:#9ca3af;font-size:13px}
+:root{color-scheme:dark;--bg:#0b1220;--card:#172337;--card2:#1d2c43;--line:#34465f;--cyan:#22c3ee;--blue:#087eaa;--text:#eef5ff;--muted:#9aabc1;--green:#145b45;--orange:#a85c13}
+body{margin:0;padding:16px;background:radial-gradient(circle at top,#172b43 0,#0b1220 48%);color:var(--text);font-family:system-ui,-apple-system,Arial,sans-serif}
+main{max-width:900px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:clamp(21px,4vw,29px);color:#8be2ff;margin:3px 0}
+.sub{margin:0;color:var(--muted);font-size:13px}
 button,select,input{font:inherit}
-button{border:0;border-radius:9px;padding:13px 8px;background:#344256;color:#f8fafc;font-weight:700;cursor:pointer;touch-action:manipulation}
-button:active{transform:translateY(1px);filter:brightness(1.2)}
-.lang{background:#087e9b;padding:11px 14px}
-.calculator{background:linear-gradient(145deg,#283548,#1b2635);border:1px solid #536174;border-radius:22px;padding:16px;box-shadow:0 12px 30px #0006}
-.brand{display:flex;justify-content:space-between;align-items:center;color:#cbd5e1;font-size:12px;letter-spacing:1px;margin:2px 3px 12px}
-.screen{background:#c8d5b9;color:#1b2b20;border:5px solid #64748b;border-radius:9px;padding:10px 13px;min-height:100px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 2px 7px #0004}
-.screen-small{text-align:right;font-size:13px;min-height:18px;color:#415343;overflow-wrap:anywhere}
-.screen-main{text-align:right;font-family:monospace;font-size:clamp(28px,7vw,42px);font-weight:700;overflow-wrap:anywhere;line-height:1.2}
-.screen-note{font-size:11px;color:#415343;text-align:left;margin-top:5px}
-.keypad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:13px}
-.keypad button{min-height:53px;font-size:17px;background:linear-gradient(#526176,#344256);box-shadow:inset 0 1px #ffffff22,0 3px 0 #111827}
-.keypad .function{background:linear-gradient(#64748b,#475569);font-size:14px}
-.keypad .operator{background:linear-gradient(#0e7490,#075985)}
-.keypad .danger{background:linear-gradient(#b45309,#92400e)}
-.keypad .equals{background:linear-gradient(#16a34a,#15803d);font-size:22px}
+button{border:1px solid #ffffff12;border-radius:12px;padding:12px 9px;background:linear-gradient(180deg,#40536d,#293a52);color:#f8fafc;font-weight:700;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 #070d17, inset 0 1px #ffffff18;transition:filter .12s,transform .12s}
+button:active{transform:translateY(2px);filter:brightness(1.18);box-shadow:0 1px 0 #070d17}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.lang{background:linear-gradient(180deg,#0c9bc2,#08708f);padding:11px 15px}
+.calculator{background:linear-gradient(145deg,#263a54,#152236);border:1px solid #536984;border-radius:24px;padding:16px;box-shadow:0 18px 40px #0007}
+.brand{display:flex;justify-content:space-between;align-items:center;color:#cbd9e9;font-size:11px;letter-spacing:1.2px;margin:2px 3px 12px}
+.screen{background:linear-gradient(145deg,#d9e7ce,#b9cbb1);color:#17251b;border:5px solid #52647a;border-radius:13px;padding:12px 14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 2px 9px #0005}
+.screen-small{text-align:right;font-size:13px;min-height:19px;color:#425744;overflow-wrap:anywhere}
+.screen-main{text-align:right;font-family:ui-monospace,Menlo,monospace;font-size:clamp(29px,7vw,45px);font-weight:750;overflow-wrap:anywhere;line-height:1.2}
+.screen-note{font-size:11px;color:#425744;text-align:left;margin-top:6px}
+.calc-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.mode-group{display:flex;gap:6px}
+.mode-group button{padding:7px 12px;font-size:11px;background:#263a52}
+.mode-group button.active{background:#087eaa;border-color:#4bd7ff}
+.keypad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.keypad button{min-height:53px;font-size:17px}
+.keypad .function{background:linear-gradient(#647b98,#40546f);font-size:13px}
+.keypad .operator{background:linear-gradient(#0e91b8,#075b82)}
+.keypad .danger{background:linear-gradient(#c05d32,#883c24)}
+.keypad .equals{background:linear-gradient(#1eaa70,#13734e);font-size:23px}
 .keypad .zero{grid-column:span 2}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 10px}
-.tabs button{background:#334155}
-.tabs button.active{background:#036b91;outline:2px solid #38bdf8}
-.panel{display:none;background:#1e293b;border:1px solid #3b4b60;border-radius:15px;padding:15px;margin-top:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0 10px}
+.tabs button{background:#25364d}
+.tabs button.active{background:linear-gradient(180deg,#0b91bb,#075e85);outline:2px solid #38cfff}
+.panel{display:none;background:linear-gradient(145deg,#1b2b41,#142237);border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:10px}
 .panel.active{display:block}
-.panel h2{margin:0 0 8px;color:#7dd3fc;font-size:19px}
-.panel p{color:#cbd5e1;font-size:13px;line-height:1.4}
-.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.module-grid button{text-align:left;min-height:54px;background:#29384b;font-size:13px}
-.module-grid button span{display:block;color:#9fb0c4;font-size:11px;margin-top:4px;font-weight:400}
-label{display:block;color:#cbd5e1;font-size:13px;margin:12px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #526176;border-radius:9px;background:#0f172a;color:#fff;font-size:16px}
-.actions{display:flex;gap:8px;margin-top:13px}
-.actions button{flex:1;background:#087e9b}
-.actions button.clear{background:#475569}
-.result{margin-top:12px;background:#123b35;color:#bbf7d0;padding:13px;border-radius:9px;min-height:46px;overflow-wrap:anywhere;font-weight:700}
-.formula{color:#94a3b8;font-size:12px;margin-top:9px}
-.footer{text-align:center;color:#64748b;font-size:12px;padding:18px}
-@media(max-width:430px){body{padding:10px}.calculator{padding:11px}.keypad{gap:6px}.keypad button{min-height:49px;padding:9px 3px}.module-grid{grid-template-columns:1fr 1fr}}
+.panel h2{margin:0 0 8px;color:#8be2ff;font-size:20px}
+.panel p{color:#c3d1e2;font-size:13px;line-height:1.5}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.module-grid button{text-align:left;min-height:65px;background:linear-gradient(145deg,#2c405b,#203149);font-size:13px}
+.module-grid button span{display:block;color:#a8bbd2;font-size:11px;margin-top:5px;font-weight:400}
+.module-grid button.selected{border-color:#45d3ff;background:#0b5575}
+label{display:block;color:#d4dfed;font-size:13px;margin:12px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #526984;border-radius:10px;background:#0b1525;color:#fff;font-size:16px}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.actions{display:flex;gap:9px;margin-top:14px}
+.actions button{flex:1;background:linear-gradient(180deg,#0b9cc2,#08708f)}
+.actions button.clear{background:linear-gradient(180deg,#52647b,#34465e)}
+.result{margin-top:13px;background:linear-gradient(145deg,#124b3d,#10392f);border:1px solid #28775c;color:#c9ffe7;padding:14px;border-radius:11px;min-height:48px;overflow-wrap:anywhere;font-weight:650;line-height:1.55}
+.result.warning{background:#513b19;border-color:#a8792a;color:#ffe7b5}
+.result div{margin:3px 0}
+.formula{color:#9db0c7;font-size:12px;margin-top:9px;line-height:1.5}
+.note{padding:11px 12px;border-radius:10px;background:#24364d;color:#c6d6e8;font-size:12px;line-height:1.5;margin-top:12px}
+.note.warn{background:#4b351b;color:#ffe1ad;border:1px solid #89632c}
+.footer{text-align:center;color:#73869e;font-size:12px;padding:20px}
+@media(max-width:500px){body{padding:10px}.calculator{padding:11px}.keypad{gap:6px}.keypad button{min-height:48px;padding:8px 2px;font-size:15px}.keypad .function{font-size:11px}.module-grid{grid-template-columns:1fr 1fr}.module-grid button{font-size:12px;padding:10px 7px}.field-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
 <header>
- <div><h1>⚡ Elektrotechnik Rechner</h1><p class="sub" id="subtitle">Wissenschaftlicher Rechner und 13 Elektrotechnik-Tools</p></div>
+ <div><h1>⚡ Elektrotechnik Rechner</h1><p class="sub" id="subtitle">Wissenschaftlicher Rechner · 18 Elektrotechnik-Werkzeuge</p></div>
  <button class="lang" id="langBtn" onclick="toggleLanguage()">🇹🇷 Türkçe</button>
 </header>
 
 <section class="calculator">
- <div class="brand"><strong>ELEKTROTECHNIK · FX STYLE</strong><span>SCIENTIFIC</span></div>
+ <div class="brand"><strong>ELEKTROTECHNIK · PROFESSIONAL</strong><span>SCIENTIFIC 2.0</span></div>
  <div class="screen">
   <div class="screen-small" id="expression">0</div>
   <div class="screen-main" id="display">0</div>
   <div class="screen-note" id="screenNote">Bereit</div>
+ </div>
+ <div class="calc-tools">
+  <div class="mode-group"><button id="degBtn" class="active" onclick="setAngle('DEG')">DEG</button><button id="radBtn" onclick="setAngle('RAD')">RAD</button></div>
+  <div class="mode-group"><button onclick="insertFunc('Ans')">Ans</button><button onclick="insertFunc('E')">EXP</button><button onclick="allClear()">AC</button></div>
  </div>
  <div class="keypad">
   <button class="function" onclick="insertFunc('sin(')">sin</button>
   <button class="function" onclick="insertFunc('cos(')">cos</button>
   <button class="function" onclick="insertFunc('tan(')">tan</button>
   <button class="function" onclick="insertFunc('sqrt(')">√</button>
-  <button class="danger" onclick="allClear()">AC</button>
+  <button class="danger" onclick="backspace()">DEL</button>
+
+  <button class="function" onclick="insertFunc('log(')">log</button>
+  <button class="function" onclick="insertFunc('ln(')">ln</button>
+  <button class="function" onclick="insertFunc('cbrt(')">∛</button>
+  <button class="function" onclick="insertFunc('^3')">x³</button>
+  <button class="function" onclick="insertFunc('^2')">x²</button>
+
   <button class="function" onclick="insertFunc('(')">(</button>
   <button class="function" onclick="insertFunc(')')">)</button>
-  <button class="function" onclick="insertFunc('^2')">x²</button>
   <button class="function" onclick="insertFunc('^')">xʸ</button>
-  <button class="danger" onclick="backspace()">DEL</button>
+  <button class="function" onclick="insertFunc('10^(')">10ˣ</button>
+  <button class="function" onclick="insertFunc('π')">π</button>
+
   <button onclick="digit('7')">7</button><button onclick="digit('8')">8</button><button onclick="digit('9')">9</button>
-  <button class="operator" onclick="digit('/')">÷</button><button class="function" onclick="insertFunc('π')">π</button>
+  <button class="operator" onclick="digit('/')">÷</button><button class="function" onclick="insertFunc('e')">e</button>
   <button onclick="digit('4')">4</button><button onclick="digit('5')">5</button><button onclick="digit('6')">6</button>
-  <button class="operator" onclick="digit('*')">×</button><button class="function" onclick="insertFunc('e')">e</button>
+  <button class="operator" onclick="digit('*')">×</button><button class="function" onclick="insertFunc('10^')">10ⁿ</button>
   <button onclick="digit('1')">1</button><button onclick="digit('2')">2</button><button onclick="digit('3')">3</button>
   <button class="operator" onclick="digit('-')">−</button><button class="function" onclick="insertFunc('/100')">%</button>
   <button class="zero" onclick="digit('0')">0</button><button onclick="digit('.')">.</button>
   <button class="operator" onclick="digit('+')">+</button><button class="equals" onclick="calculate()">=</button>
  </div>
+ <div class="formula">10ⁿ = Zehnerpotenz · EXP = wissenschaftlicher Exponent · DEG/RAD = Winkelmodus</div>
 </section>
 
 <div class="tabs">
  <button id="normalTab" class="active" onclick="showPanel('normal')">🧮 <span data-de="Rechner" data-tr="Hesap Makinesi">Rechner</span></button>
- <button id="electroTab" onclick="showPanel('electro')">⚡ <span data-de="Elektrotechnik" data-tr="Elektrotechnik">Elektrotechnik</span></button>
+ <button id="electroTab" onclick="showPanel('electro')">⚡ <span data-de="Elektrotechnik" data-tr="Elektroteknik">Elektrotechnik</span></button>
 </div>
 
 <section class="panel active" id="normal">
  <h2 data-de="Wissenschaftlicher Rechner" data-tr="Bilimsel Hesap Makinesi">Wissenschaftlicher Rechner</h2>
- <p data-de="Nutze die Tasten wie bei einem wissenschaftlichen Taschenrechner. Trigonometrische Funktionen arbeiten im Gradmodus (DEG)." data-tr="Tuşları bilimsel hesap makinesi gibi kullan. Trigonometrik fonksiyonlar derece (DEG) modundadır.">Nutze die Tasten wie bei einem wissenschaftlichen Taschenrechner. Trigonometrische Funktionen arbeiten im Gradmodus (DEG).</p>
- <div class="formula">sin · cos · tan · √ · x² · xʸ · π · e</div>
+ <p data-de="Wissenschaftliche Funktionen mit DEG/RAD, Zehnerpotenzen und letztem Ergebnis (Ans)." data-tr="DEG/RAD, on kuvvetleri ve son sonuç (Ans) destekli bilimsel hesap makinesi.">Wissenschaftliche Funktionen mit DEG/RAD, Zehnerpotenzen und letztem Ergebnis (Ans).</p>
+ <div class="formula">sin · cos · tan · √ · ∛ · x² · x³ · xʸ · 10ⁿ · log · ln · π · e · EXP</div>
 </section>
 
 <section class="panel" id="electro">
  <h2 data-de="Elektrotechnik-Werkzeuge" data-tr="Elektroteknik Araçları">Elektrotechnik-Werkzeuge</h2>
- <p data-de="Wähle einen Bereich. Die Berechnung erscheint im Display und im Ergebnisfeld." data-tr="Bir konu seç. Hesaplama ekranda ve sonuç alanında görünür.">Wähle einen Bereich. Die Berechnung erscheint im Display und im Ergebnisfeld.</p>
+ <p data-de="Wähle ein Werkzeug. Eingaben und Ergebnisse werden direkt angezeigt." data-tr="Bir araç seç. Girdiler ve sonuçlar doğrudan gösterilir.">Wähle ein Werkzeug. Eingaben und Ergebnisse werden direkt angezeigt.</p>
  <div class="module-grid" id="moduleGrid"></div>
  <div id="moduleForm"></div>
 </section>
-<div class="footer">Elektrotechnik Rechner · Lernhilfe / Eğitim yardımcısı ⚡</div>
+<div class="footer">Elektrotechnik Rechner 2.0 · Lernhilfe / Eğitim yardımcısı ⚡</div>
 </main>
 
 <script>
-let language='de', expr='', justEvaluated=false, activeModule=null;
+let language='de',expr='',justEvaluated=false,activeModule=null,angleMode='DEG',lastAnswer=0;
 const $=id=>document.getElementById(id);
-
+const tr=(de,tk)=>language==='de'?de:tk;
 function toggleLanguage(){
- language=language==='de'?'tr':'de';
- document.documentElement.lang=language;
+ language=language==='de'?'tr':'de';document.documentElement.lang=language;
  $('langBtn').textContent=language==='de'?'🇹🇷 Türkçe':'🇩🇪 Deutsch';
- $('subtitle').textContent=language==='de'?'Wissenschaftlicher Rechner und 13 Elektrotechnik-Tools':'Bilimsel hesap makinesi ve 13 elektroteknik aracı';
+ $('subtitle').textContent=tr('Wissenschaftlicher Rechner · 18 Elektrotechnik-Werkzeuge','Bilimsel hesap makinesi · 18 Elektroteknik aracı');
  document.querySelectorAll('[data-de][data-tr]').forEach(el=>el.textContent=el.dataset[language]);
- $('screenNote').textContent=language==='de'?'Bereit':'Hazır';
- renderModules();
- if(activeModule!==null) openModule(activeModule);
+ $('screenNote').textContent=tr('Bereit','Hazır');renderModules();if(activeModule!==null)openModule(activeModule);
 }
-
 function showPanel(which){
- $('normal').classList.toggle('active',which==='normal');
- $('electro').classList.toggle('active',which==='electro');
- $('normalTab').classList.toggle('active',which==='normal');
- $('electroTab').classList.toggle('active',which==='electro');
+ $('normal').classList.toggle('active',which==='normal');$('electro').classList.toggle('active',which==='electro');
+ $('normalTab').classList.toggle('active',which==='normal');$('electroTab').classList.toggle('active',which==='electro');
 }
-
-function digit(x){
- if(justEvaluated&&!'+-*/^'.includes(x))expr='';
- justEvaluated=false;
- expr+=x;
- updateDisplay();
-}
-
-function insertFunc(x){
- if(justEvaluated){expr='';justEvaluated=false;}
- expr+=x;
- updateDisplay();
-}
-
-function allClear(){
- expr='';
- justEvaluated=false;
- updateDisplay();
- $('screenNote').textContent=language==='de'?'Gelöscht':'Temizlendi';
-}
-
-function backspace(){
- expr=expr.slice(0,-1);
- justEvaluated=false;
- updateDisplay();
-}
-
-function updateDisplay(){
- $('expression').textContent=expr||'0';
- $('display').textContent=expr?expr.replaceAll('*','×').replaceAll('/','÷'):'0';
-}
-
+function setAngle(mode){angleMode=mode;$('degBtn').classList.toggle('active',mode==='DEG');$('radBtn').classList.toggle('active',mode==='RAD');$('screenNote').textContent=mode;}
+function digit(x){if(justEvaluated&&!'+-*/^'.includes(x))expr='';justEvaluated=false;expr+=x;updateDisplay();}
+function insertFunc(x){if(justEvaluated){expr='';justEvaluated=false;}expr+=x;updateDisplay();}
+function allClear(){expr='';justEvaluated=false;updateDisplay();$('screenNote').textContent=tr('Gelöscht','Temizlendi');}
+function backspace(){expr=expr.slice(0,-1);justEvaluated=false;updateDisplay();}
+function updateDisplay(){$('expression').textContent=expr||'0';$('display').textContent=expr?expr.replaceAll('*','×').replaceAll('/','÷'):'0';}
 function calculate(){
  try{
   if(!expr.trim())return;
-  let safe=expr.replaceAll('π','Math.PI')
-   .replace(/\be\b/g,'Math.E')
-   .replaceAll('sqrt(','Math.sqrt(')
-   .replaceAll('sin(','Math.sin(')
-   .replaceAll('cos(','Math.cos(')
-   .replaceAll('tan(','Math.tan(')
-   .replace(/\^/g,'**');
-
-  safe=safe.replace(/Math\.(sin|cos|tan)\(([^()]*)\)/g,
-   (_,fn,v)=>`Math.${fn}((${v})*Math.PI/180)`);
-
-  if(!/^[0-9+\-*/().\sA-Za-z]*$/.test(safe)||
-     /Math\.(?!PI|E|sqrt|sin|cos|tan)/.test(safe))throw Error('invalid');
-
+  let safe=expr.replaceAll('π','Math.PI').replace(/\be\b/g,'Math.E').replace(/\bAns\b/g,String(lastAnswer))
+   .replace(/sqrt\(/g,'Math.sqrt(').replace(/cbrt\(/g,'Math.cbrt(').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(')
+   .replace(/sin\(/g,'Math.sin(').replace(/cos\(/g,'Math.cos(').replace(/tan\(/g,'Math.tan(').replace(/\^/g,'**');
+  if(angleMode==='DEG')safe=safe.replace(/Math\.(sin|cos|tan)\(([^()]*)\)/g,(_,fn,v)=>`Math.${fn}((${v})*Math.PI/180)`);
+  safe=safe.replace(/(\d+(?:\.\d+)?)E([+-]?\d+)/g,'($1*10**($2))');
+  if(!/^[0-9+\-*/().\sA-Za-z]*$/.test(safe)||/Math\.(?!PI|E|sqrt|cbrt|log10|log|sin|cos|tan)/.test(safe))throw Error('invalid');
   const result=Function('"use strict";return ('+safe+')')();
   if(!Number.isFinite(result))throw Error('invalid');
-
-  const rounded=Number(result.toPrecision(10));
-  $('expression').textContent=expr+' =';
-  $('display').textContent=String(rounded);
-  $('screenNote').textContent=language==='de'?'Ergebnis':'Sonuç';
-  expr=String(rounded);
-  justEvaluated=true;
- }catch(e){
-  $('screenNote').textContent=language==='de'?'Eingabe prüfen':'İşlemi kontrol et';
- }
+  const rounded=Number(result.toPrecision(11));lastAnswer=rounded;
+  $('expression').textContent=expr+' =';$('display').textContent=String(rounded);$('screenNote').textContent=tr('Ergebnis','Sonuç');
+  expr=String(rounded);justEvaluated=true;
+ }catch(e){$('screenNote').textContent=tr('Eingabe prüfen','İşlemi kontrol et');}
 }
 
 const modules=[
- {de:'Ohmsches Gesetz',tr:'Ohm Kanunu',fields:[['U','Spannung U (V)','Gerilim U (V)'],['I','Stromstärke I (A)','Akım I (A)'],['R','Widerstand R (Ω)','Direnç R (Ω)']],formula:'U = R · I'},
- {de:'Elektrische Leistung',tr:'Elektriksel Güç',fields:[['U','Spannung U (V)','Gerilim U (V)'],['I','Stromstärke I (A)','Akım I (A)']],formula:'P = U · I'},
- {de:'Elektrische Arbeit',tr:'Elektriksel İş',fields:[['P','Leistung P (W)','Güç P (W)'],['t','Zeit t (Stunden)','Süre t (saat)']],formula:'W = P · t'},
- {de:'Reihenschaltung',tr:'Seri Bağlantı',fields:[['R1','R1 (Ω)','R1 (Ω)'],['R2','R2 (Ω)','R2 (Ω)'],['R3','R3 (Ω), optional','R3 (Ω), isteğe bağlı']],formula:'Rges = R1 + R2 + R3'},
- {de:'Parallelschaltung',tr:'Paralel Bağlantı',fields:[['R1','R1 (Ω)','R1 (Ω)'],['R2','R2 (Ω)','R2 (Ω)'],['R3','R3 (Ω), optional','R3 (Ω), isteğe bağlı']],formula:'1/Rges = 1/R1 + 1/R2 + 1/R3'},
- {de:'Einheiten umrechnen',tr:'Birim Dönüştürme',fields:[['x','Wert','Değer']],formula:'Einheiten / Birimler'},
- {de:'Mechanische Arbeit und Leistung',tr:'Mekanik İş ve Güç',fields:[['F','Kraft F (N)','Kuvvet F (N)'],['s','Weg s (m)','Yol s (m)'],['t','Zeit t (s)','Süre t (s)']],formula:'W = F · s | P = W / t'},
- {de:'Elektrische Ladung',tr:'Elektrik Yükü',fields:[['I','Stromstärke I (A)','Akım I (A)'],['t','Zeit t (s)','Süre t (s)']],formula:'Q = I · t'},
- {de:'Spannung aus Arbeit und Ladung',tr:'İş ve Yükten Gerilim',fields:[['W','Elektrische Arbeit W (J)','Elektriksel iş W (J)'],['Q','Ladung Q (C)','Yük Q (C)']],formula:'U = W / Q'},
- {de:'Gewichtskraft',tr:'Ağırlık Kuvveti',fields:[['m','Masse m (kg)','Kütle m (kg)'],['g','Erdbeschleunigung g (m/s²)','Yerçekimi ivmesi g (m/s²)']],formula:'FG = m · g'},
- {de:'Hubarbeit',tr:'Kaldırma İşi',fields:[['m','Masse m (kg)','Kütle m (kg)'],['h','Höhe h (m)','Yükseklik h (m)'],['g','g (m/s²)','g (m/s²)']],formula:'W = m · g · h'},
- {de:'Wirkungsgrad',tr:'Verim',fields:[['out','Nutzleistung Pab (W)','Çıkış gücü Pab (W)'],['in','Zugeführte Leistung Pzu (W)','Giriş gücü Pzu (W)']],formula:'η = Pab / Pzu · 100 %'},
- {de:'Drehstromleistung',tr:'Üç Fazlı Güç',fields:[['U','Leiterspannung U (V)','Hat gerilimi U (V)'],['I','Leiterstrom I (A)','Hat akımı I (A)'],['c','Leistungsfaktor cos φ (0 bis 1)','Güç faktörü cos φ (0 ile 1 arası)']],formula:'P = √3 · U · I · cos φ'}
+ {de:'Ohmsches Gesetz',tr:'Ohm Kanunu',formula:'U = R · I',fields:[['U','Spannung U (V)','Gerilim U (V)'],['I','Stromstärke I (A)','Akım I (A)'],['R','Widerstand R (Ω)','Direnç R (Ω)']]},
+ {de:'Elektrische Leistung',tr:'Elektriksel Güç',formula:'P = U · I',fields:[['U','Spannung U (V)','Gerilim U (V)'],['I','Stromstärke I (A)','Akım I (A)']]},
+ {de:'Elektrische Arbeit',tr:'Elektriksel İş',formula:'W = P · t',fields:[['P','Leistung P (W)','Güç P (W)'],['t','Zeit (h)','Süre (saat)']]},
+ {de:'Reihenschaltung',tr:'Seri Bağlantı',formula:'Rges = R1 + R2 + R3',fields:[['R1','R1 (Ω)','R1 (Ω)'],['R2','R2 (Ω)','R2 (Ω)'],['R3','R3 (Ω), optional','R3 (Ω), isteğe bağlı']]},
+ {de:'Parallelschaltung',tr:'Paralel Bağlantı',formula:'1/Rges = 1/R1 + 1/R2 + 1/R3',fields:[['R1','R1 (Ω)','R1 (Ω)'],['R2','R2 (Ω)','R2 (Ω)'],['R3','R3 (Ω), optional','R3 (Ω), isteğe bağlı']]},
+ {de:'Einheiten umrechnen',tr:'Birim Dönüştürme',formula:'Einheiten / Birimler',fields:[['x','Wert','Değer']]},
+ {de:'Mechanische Arbeit und Leistung',tr:'Mekanik İş ve Güç',formula:'W = F · s  |  P = W / t',fields:[['F','Kraft F (N)','Kuvvet F (N)'],['s','Weg s (m)','Yol s (m)'],['t','Zeit t (s)','Süre t (s)']]},
+ {de:'Elektrische Ladung',tr:'Elektrik Yükü',formula:'Q = I · t',fields:[['I','Stromstärke I (A)','Akım I (A)'],['t','Zeit t (s)','Süre t (s)']]},
+ {de:'Spannung aus Arbeit und Ladung',tr:'İş ve Yükten Gerilim',formula:'U = W / Q',fields:[['W','Arbeit W (J)','İş W (J)'],['Q','Ladung Q (C)','Yük Q (C)']]},
+ {de:'Gewichtskraft',tr:'Ağırlık Kuvveti',formula:'FG = m · g',fields:[['m','Masse m (kg)','Kütle m (kg)'],['g','g (m/s²)','g (m/s²)']]},
+ {de:'Hubarbeit',tr:'Kaldırma İşi',formula:'W = m · g · h',fields:[['m','Masse m (kg)','Kütle m (kg)'],['h','Höhe h (m)','Yükseklik h (m)'],['g','g (m/s²)','g (m/s²)']]},
+ {de:'Wirkungsgrad',tr:'Verim',formula:'η = Pab / Pzu · 100 %',fields:[['out','Nutzleistung (W)','Çıkış gücü (W)'],['in','Zugeführte Leistung (W)','Giriş gücü (W)']]},
+ {de:'Drehstromleistung',tr:'Üç Fazlı Güç',formula:'P = √3 · U · I · cos φ',fields:[['U','Leiterspannung (V)','Hat gerilimi (V)'],['I','Leiterstrom (A)','Hat akımı (A)'],['c','cos φ (0–1)','cos φ (0–1)']]},
+ {de:'Kabelquerschnitt Professional',tr:'Profesyonel Kablo Kesiti',formula:'Ib · Länge · ΔU · Iz · Sicherung',special:'cable'},
+ {de:'Spannungsabfall',tr:'Gerilim Düşümü',formula:'ΔU = 2 · L · I · ρ / A  (1~ Cu)',special:'drop'},
+ {de:'Sicherungsprüfung',tr:'Sigorta Kontrolü',formula:'Ib ≤ In ≤ Iz',special:'fuse'},
+ {de:'Drehstrom erweitert',tr:'Gelişmiş Üç Faz',formula:'P = √3 · U · I · cos φ · η',special:'three'},
+ {de:'Frequenz und Periodendauer',tr:'Frekans ve Periyot',formula:'T = 1 / f',special:'freq'}
 ];
-
 function renderModules(){
- $('moduleGrid').innerHTML=modules.map((m,i)=>
-  `<button onclick="openModule(${i})">${i+1}. ${m[language]}<span>${m.formula}</span></button>`
- ).join('');
+ $('moduleGrid').innerHTML=modules.map((m,i)=>`<button class="${activeModule===i?'selected':''}" onclick="openModule(${i})">${i+1}. ${m[language]}<span>${m.formula}</span></button>`).join('');
 }
-
+function field(id,label,unit='number',value=''){return `<label>${label}</label><input id="f_${id}" type="${unit}" step="any" ${value!==''?`value="${value}"`:''}>`;}
+function selectField(id,label,opts){return `<label>${label}</label><select id="f_${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`;}
 function openModule(i){
- activeModule=i;
- const m=modules[i];
- let html=`<div class="panel" style="display:block;margin-top:12px">
- <h2>${i+1}. ${m[language]}</h2><div class="formula">${m.formula}</div>`;
-
- if(i===5){
-  html+=`<label>${language==='de'?'Wert':'Değer'}</label>
-  <input id="f_x" type="number" step="any">
-  <label>${language==='de'?'Umrechnung':'Dönüşüm'}</label>
-  <select id="f_mode">
-  <option value="0.001|A">mA → A</option>
-  <option value="1000|mA">A → mA</option>
-  <option value="1000|W">kW → W</option>
-  <option value="0.001|kW">W → kW</option>
-  <option value="0.001|kWh">Wh → kWh</option>
-  <option value="1000|Wh">kWh → Wh</option>
-  <option value="0.01|m">cm → m</option>
-  <option value="0.001|m">mm → m</option>
-  <option value="1000|V">kV → V</option>
-  <option value="0.001|kV">V → kV</option>
-  <option value="0.01|cm²">mm² → cm²</option>
-  <option value="100|mm²">cm² → mm²</option>
-  </select>`;
+ activeModule=i;const m=modules[i];let html=`<div class="panel" style="display:block;margin-top:12px"><h2>${i+1}. ${m[language]}</h2><div class="formula">${m.formula}</div>`;
+ if(m.special==='cable'){
+  html+=`<div class="field-grid">
+  ${selectField('phase',tr('Netzform','Şebeke'),[['1','1~ · 230 V'],['3','3~ · 400 V']])}
+  ${selectField('mat',tr('Leitermaterial','İletken malzemesi'),[['cu','Kupfer / Bakır'],['al','Aluminium / Alüminyum']])}
+  ${selectField('cos','cos φ', [['1','1.00'],['0.95','0.95'],['0.9','0.90'],['0.8','0.80']])}
+  ${field('voltage',tr('Spannung U (V)','Gerilim U (V)'),'number','230')}
+  ${field('power',tr('Wirkleistung P (W)','Aktif güç P (W)'))}
+  ${field('length',tr('Einfache Leitungslänge (m)','Tek yön kablo uzunluğu (m)'))}
+  ${field('section',tr('Kabelquerschnitt A (mm²)','Kablo kesiti A (mm²)'))}
+  ${field('iz',tr('Zulässige Strombelastbarkeit Iz (A), aus VDE-Tabelle','İzin verilen akım Iz (A), VDE tablosundan'))}
+  ${field('fuse',tr('Vorgesehene Sicherung In (A), optional','Planlanan sigorta In (A), isteğe bağlı'))}
+  ${field('dropLimit',tr('Spannungsfall-Grenze (%)','Gerilim düşümü sınırı (%)'),'number','3')}
+  </div><div class="note warn">${tr('Wichtig: Iz muss anhand von Verlegeart, Leitungstyp, Häufung, Umgebungstemperatur und VDE-Referenztabelle bestimmt werden. Dieses Werkzeug erfindet keinen pauschalen Amperewert aus dem Querschnitt.','Önemli: Iz; döşeme yöntemi, kablo tipi, gruplanma, ortam sıcaklığı ve VDE referans tablosuna göre belirlenmelidir. Bu araç kesitten rastgele amper değeri üretmez.')}</div>`;
+ }else if(m.special==='drop'){
+  html+=`<div class="field-grid">${selectField('phase',tr('Netzform','Şebeke'),[['1','1~'],['3','3~']])}${field('length',tr('Einfache Leitungslänge (m)','Tek yön kablo uzunluğu (m)'))}${field('current',tr('Strom I (A)','Akım I (A)'))}${field('section',tr('Querschnitt A (mm²)','Kesit A (mm²)'))}${field('voltage',tr('Spannung U (V)','Gerilim U (V)'),'number','230')}${selectField('mat',tr('Material','Malzeme'),[['cu','Kupfer'],['al','Aluminium']])}</div><div class="note">${tr('Vereinfachte Berechnung mit ρ bei 20 °C. Reaktanz, Temperatur und Leitungsdaten werden nicht berücksichtigt.','20 °C özdirençle basitleştirilmiş hesap. Reaktans, sıcaklık ve hat özellikleri hesaba katılmaz.')}</div>`;
+ }else if(m.special==='fuse'){
+  html+=`<div class="field-grid">${field('ib',tr('Betriebsstrom Ib (A)','İşletme akımı Ib (A)'))}${field('in',tr('Nennstrom Sicherung In (A)','Sigorta anma akımı In (A)'))}${field('iz',tr('Kabelbelastbarkeit Iz (A)','Kablo akım taşıma kapasitesi Iz (A)'))}</div><div class="note warn">${tr('Zusätzlich sind Abschaltbedingungen, Kurzschlussstrom, Schleifenimpedanz, Selektivität und Schutzmaßnahme zu prüfen.','Ayrıca açma koşulları, kısa devre akımı, çevrim empedansı, selektivite ve koruma önlemleri kontrol edilmelidir.')}</div>`;
+ }else if(m.special==='three'){
+  html+=`<div class="field-grid">${field('voltage','U (V)','number','400')}${field('current','I (A)')}${field('cos','cos φ (0–1)','number','0.9')}${field('eta',tr('Wirkungsgrad η (0–1)','Verim η (0–1)'),'number','1')}</div>`;
+ }else if(m.special==='freq'){
+  html+=`<div class="field-grid">${field('f',tr('Frequenz f (Hz)','Frekans f (Hz)'))}${field('t',tr('Periodendauer T (s), optional','Periyot T (s), isteğe bağlı'))}</div>`;
+ }else if(i===5){
+  html+=`${field('x',tr('Wert','Değer'))}${selectField('mode',tr('Umrechnung','Dönüşüm'),[['0.001|A','mA → A'],['1000|mA','A → mA'],['1000|W','kW → W'],['0.001|kW','W → kW'],['0.001|kWh','Wh → kWh'],['1000|Wh','kWh → Wh'],['0.01|m','cm → m'],['0.001|m','mm → m'],['1000|V','kV → V'],['0.001|kV','V → kV'],['0.01|cm²','mm² → cm²'],['100|mm²','cm² → mm²'],['1000|mA','A → mA']])}`;
  }else{
-  m.fields.forEach(([id,de,tr])=>{
-   html+=`<label>${language==='de'?de:tr}</label>
-   <input id="f_${id}" type="number" step="any" ${id==='g'?'value="9.81"':''}>`;
-  });
+  html+='<div class="field-grid">';
+  m.fields.forEach(([id,de,tk])=>html+=field(id,tr(de,tk),'number',id==='g'?'9.81':''));
+  html+='</div>';
  }
-
- html+=`<div class="actions">
- <button onclick="runModule(${i})">${language==='de'?'Berechnen':'Hesapla'}</button>
- <button class="clear" onclick="clearModule(${i})">${language==='de'?'Löschen':'Temizle'}</button>
- </div>
- <div class="result" id="moduleResult">${language==='de'?'Ergebnis erscheint hier.':'Sonuç burada görünür.'}</div>
- </div>`;
-
- $('moduleForm').innerHTML=html;
+ html+=`<div class="actions"><button onclick="runModule(${i})">${tr('Berechnen','Hesapla')}</button><button class="clear" onclick="openModule(${i})">${tr('Zurücksetzen','Temizle')}</button></div><div class="result" id="moduleResult">${tr('Ergebnis erscheint hier.','Sonuç burada görünecek.')}</div></div>`;
+ $('moduleForm').innerHTML=html;renderModules();
 }
-
-function num(id){
- let e=$('f_'+id);
- return e&&e.value!==''?Number(e.value):null;
-}
-
-function fmt(n){return Number(n.toPrecision(6)).toString()}
-
+function num(id){let e=$('f_'+id);return e&&e.value!==''?Number(e.value):null;}
+function fmt(n){if(!Number.isFinite(n))return '—';return Number(n.toPrecision(6)).toString();}
+function showResult(text,warn=false){$('moduleResult').classList.toggle('warning',warn);$('moduleResult').innerHTML=text.split('\n').map(s=>`<div>${s}</div>`).join('');$('expression').textContent=modules[activeModule].formula;$('display').textContent=warn?tr('Prüfen','Kontrol et'):tr('Ergebnis','Sonuç');$('screenNote').textContent=tr('Berechnung abgeschlossen','Hesaplama tamamlandı');}
 function runModule(i){
- let r='',x;
- const bad=language==='de'?'Bitte gültige Werte eingeben.':'Lütfen geçerli değerler girin.';
+ const bad=tr('Bitte gültige Werte eingeben.','Lütfen geçerli değerler girin.');let r='',v;
  const get=ids=>ids.map(num);
-
  switch(i){
- case 0:{
-  let [U,I,R]=get(['U','I','R']);
-  let a=[U,I,R].filter(v=>v!==null);
-  if(a.length!==2||a.some(v=>!Number.isFinite(v)||v<0)){r=bad;break}
-  if(U!==null&&I!==null&&I!==0){x=U/I;r=`R = ${fmt(x)} Ω`}
-  else if(U!==null&&R!==null&&R!==0){x=U/R;r=`I = ${fmt(x)} A`}
-  else if(I!==null&&R!==null){x=I*R;r=`U = ${fmt(x)} V`}
-  else r=bad;
-  break;
+ case 0:{let [U,I,R]=get(['U','I','R']),a=[U,I,R].filter(x=>x!==null);if(a.length!==2||a.some(x=>x<0)){r=bad;break}if(U!==null&&I!==null&&I!==0)r=`R = ${fmt(U/I)} Ω`;else if(U!==null&&R!==null&&R!==0)r=`I = ${fmt(U/R)} A`;else if(I!==null&&R!==null)r=`U = ${fmt(I*R)} V`;else r=bad;break}
+ case 1:{let [U,I]=get(['U','I']);r=U===null||I===null||U<0||I<0?bad:`P = ${fmt(U*I)} W = ${fmt(U*I/1000)} kW`;break}
+ case 2:{let [P,t]=get(['P','t']);r=P===null||t===null||P<0||t<0?bad:`W = ${fmt(P*t)} Wh = ${fmt(P*t/1000)} kWh`;break}
+ case 3:{let a=get(['R1','R2','R3']).filter(x=>x!==null);r=a.length<2||a.some(x=>x<0)?bad:`Rges = ${fmt(a.reduce((p,c)=>p+c,0))} Ω`;break}
+ case 4:{let a=get(['R1','R2','R3']).filter(x=>x!==null);r=a.length<2||a.some(x=>x<=0)?bad:`Rges = ${fmt(1/a.reduce((p,c)=>p+1/c,0))} Ω`;break}
+ case 5:{let x=num('x'),p=$('f_mode').value.split('|');r=x===null?bad:`${fmt(x*Number(p[0]))} ${p[1]}`;break}
+ case 6:{let [F,s,t]=get(['F','s','t']);r=F===null||s===null||t===null||F<0||s<0||t<=0?bad:`W = ${fmt(F*s)} J\nP = ${fmt(F*s/t)} W`;break}
+ case 7:{let [I,t]=get(['I','t']);r=I===null||t===null||I<0||t<0?bad:`Q = ${fmt(I*t)} C`;break}
+ case 8:{let [W,Q]=get(['W','Q']);r=W===null||Q===null||W<0||Q<=0?bad:`U = ${fmt(W/Q)} V`;break}
+ case 9:{let [m,g]=get(['m','g']);r=m===null||g===null||m<0||g<0?bad:`FG = ${fmt(m*g)} N`;break}
+ case 10:{let [m,h,g]=get(['m','h','g']);r=m===null||h===null||g===null||m<0||h<0||g<0?bad:`W = ${fmt(m*g*h)} J`;break}
+ case 11:{let [a,b]=get(['out','in']);r=a===null||b===null||a<0||b<=0||a>b?bad:`η = ${fmt(a/b*100)} %`;break}
+ case 12:{let [U,I,c]=get(['U','I','c']);r=U===null||I===null||c===null||U<0||I<0||c<0||c>1?bad:`P = ${fmt(Math.sqrt(3)*U*I*c)} W`;break}
+ case 13:case 14:{
+  let phase=Number($('f_phase').value),mat=$('f_mat').value,rho=mat==='cu'?0.0178:0.0282;
+  let L=num('length'),A=num('section'),U=num('voltage'),cos=Number($('f_cos')?.value||1),P=num('power'),I=num('current');
+  if(i===13){if(P===null||L===null||A===null||U===null||P<0||L<=0||A<=0||U<=0){r=bad;break}
+   I=phase===1?P/(U*cos):P/(Math.sqrt(3)*U*cos);
+  }else{I=num('current');if(I===null||L===null||A===null||U===null||I<0||L<=0||A<=0||U<=0){r=bad;break}}
+  let dU=phase===1?2*L*I*rho/A:Math.sqrt(3)*L*I*rho/A;
+  let pct=dU/U*100;let lines=[`Ib / I = ${fmt(I)} A`,`ΔU ≈ ${fmt(dU)} V`,`ΔU% = ${fmt(pct)} %`];
+  if(i===13){let iz=num('iz'),fuse=num('fuse'),limit=num('dropLimit')??3;
+   if(iz!==null){lines.push(`Iz = ${fmt(iz)} A`);lines.push(iz>=I?'Iz ≥ Ib: Strombelastbarkeit rechnerisch ausreichend.':'WARNUNG: Iz < Ib, Querschnitt / Verlegebedingungen prüfen.')}
+   if(fuse!==null){lines.push(`In = ${fmt(fuse)} A`);lines.push(iz!==null?(fuse>=I&&fuse<=iz?'Ib ≤ In ≤ Iz: Grundbedingung erfüllt.':'Ib ≤ In ≤ Iz: NICHT erfüllt.'):'Iz fehlt: Sicherungsprüfung unvollständig.')}
+   lines.push(pct<=limit?`Spannungsfall innerhalb ${fmt(limit)} %.`:`WARNUNG: Spannungsfall über ${fmt(limit)} %.`);
+   lines.push('Nur Vorprüfung, keine VDE-Freigabe.');
+  }
+  r=lines.join('\n');break;
  }
- case 1:{
-  let [U,I]=get(['U','I']);
-  if(U===null||I===null||U<0||I<0){r=bad;break}
-  x=U*I;r=`P = ${fmt(x)} W`;break;
+ case 15:{let [ib,inn,iz]=get(['ib','in','iz']);if(ib===null||inn===null||iz===null||ib<0||inn<=0||iz<=0){r=bad;break}r=`Ib = ${fmt(ib)} A · In = ${fmt(inn)} A · Iz = ${fmt(iz)} A\n${ib<=inn&&inn<=iz?'Grundbedingung Ib ≤ In ≤ Iz erfüllt.':'NICHT erfüllt: Ib ≤ In ≤ Iz.'}\nAbschaltbedingungen und Kurzschlussschutz separat prüfen.`;break}
+ case 16:{let [U,I,c,eta]=get(['voltage','current','cos','eta']);if([U,I,c,eta].some(x=>x===null)||U<=0||I<0||c<0||c>1||eta<=0||eta>1){r=bad;break}let pin=Math.sqrt(3)*U*I*c;r=`P elektrisch = ${fmt(pin)} W\nP Nutz = ${fmt(pin*eta)} W\nP Nutz = ${fmt(pin*eta/1000)} kW`;break}
+ case 17:{let f=num('f'),t=num('t');if(f!==null&&f>0)r=`T = ${fmt(1/f)} s\nT = ${fmt(1000/f)} ms`;else if(t!==null&&t>0)r=`f = ${fmt(1/t)} Hz`;else r=bad;break}
  }
- case 2:{
-  let [P,t]=get(['P','t']);
-  if(P===null||t===null||P<0||t<0){r=bad;break}
-  x=P*t;r=`${fmt(x)} Wh = ${fmt(x/1000)} kWh`;break;
- }
- case 3:{
-  let a=get(['R1','R2','R3']).filter(v=>v!==null);
-  if(a.length<2||a.some(v=>v<0)){r=bad;break}
-  r=`Rges = ${fmt(a.reduce((p,c)=>p+c,0))} Ω`;break;
- }
- case 4:{
-  let a=get(['R1','R2','R3']).filter(v=>v!==null);
-  if(a.length<2||a.some(v=>v<=0)){r=bad;break}
-  r=`Rges = ${fmt(1/a.reduce((p,c)=>p+1/c,0))} Ω`;break;
- }
- case 5:{
-  let v=num('x'),parts=$('f_mode').value.split('|');
-  if(v===null){r=bad;break}
-  r=`${fmt(v*Number(parts[0]))} ${parts[1]}`;break;
- }
- case 6:{
-  let [F,s,t]=get(['F','s','t']);
-  if(F===null||s===null||t===null||F<0||s<0||t<=0){r=bad;break}
-  r=`W = ${fmt(F*s)} J · P = ${fmt(F*s/t)} W`;break;
- }
- case 7:{
-  let [I,t]=get(['I','t']);
-  if(I===null||t===null||I<0||t<0){r=bad;break}
-  r=`Q = ${fmt(I*t)} C`;break;
- }
- case 8:{
-  let [W,Q]=get(['W','Q']);
-  if(W===null||Q===null||W<0||Q<=0){r=bad;break}
-  r=`U = ${fmt(W/Q)} V`;break;
- }
- case 9:{
-  let [m,g]=get(['m','g']);
-  if(m===null||g===null||m<0||g<0){r=bad;break}
-  r=`FG = ${fmt(m*g)} N`;break;
- }
- case 10:{
-  let [m,h,g]=get(['m','h','g']);
-  if(m===null||h===null||g===null||m<0||h<0||g<0){r=bad;break}
-  r=`W = ${fmt(m*g*h)} J`;break;
- }
- case 11:{
-  let [a,b]=get(['out','in']);
-  if(a===null||b===null||a<0||b<=0||a>b){r=bad;break}
-  r=`η = ${fmt(a/b*100)} %`;break;
- }
- case 12:{
-  let [U,I,c]=get(['U','I','c']);
-  if(U===null||I===null||c===null||U<0||I<0||c<0||c>1){r=bad;break}
-  r=`P = ${fmt(Math.sqrt(3)*U*I*c)} W`;break;
- }
- }
-
- $('moduleResult').textContent=r;
- if(r!==bad){
-  $('expression').textContent=modules[i].formula;
-  $('display').textContent=r;
-  $('screenNote').textContent=language==='de'?'Ergebnis':'Sonuç';
- }
+ showResult(r,r===bad||r.includes('WARNUNG')||r.includes('NICHT erfüllt'));
 }
-
-function clearModule(i){openModule(i)}
-
-renderModules();
-updateDisplay();
+renderModules();updateDisplay();
 </script>
 </body>
 </html>
